@@ -5,6 +5,8 @@ import re
 from collections.abc import Callable
 from typing import Any
 
+from sourceless.rawcode import CONSTANTS_FIELD, HEX_FIELDS, INT_FIELDS, NAME_LIST_FIELDS, RAW_FIELDS, TEXT_FIELDS
+
 FENCE = re.compile(r"```[\w+-]*[ \t]*\n(.*?)```", re.DOTALL)
 
 
@@ -34,6 +36,31 @@ def parse_assembly(text: str) -> dict[str, Any]:
         "names": _strings(data, "names"),
         "instructions": [_instruction(index, item) for index, item in enumerate(instructions)],
     }
+
+
+def parse_raw(text: str) -> dict[str, Any]:
+    """Path C: every field of a code object. Only the JSON types are checked here, and unknown keys are dropped."""
+    data = _json_object(text)
+    missing = [name for name in RAW_FIELDS if name not in data]
+    if missing:
+        raise InvalidOutput(f"The JSON object lacks these code object fields: {', '.join(missing)}.")
+    fields: dict[str, Any] = {name: _strings(data, name) for name in NAME_LIST_FIELDS}
+    fields[CONSTANTS_FIELD] = _constants(data, CONSTANTS_FIELD)
+    for name in INT_FIELDS:
+        if isinstance(data[name], bool) or not isinstance(data[name], int):
+            raise InvalidOutput(f'"{name}" must be an integer.')
+        fields[name] = data[name]
+    for name in TEXT_FIELDS:
+        if not isinstance(data[name], str):
+            raise InvalidOutput(f'"{name}" must be a string.')
+        fields[name] = data[name]
+    for name in HEX_FIELDS:
+        try:
+            bytes.fromhex(data[name])
+        except (TypeError, ValueError) as error:
+            raise InvalidOutput(f'"{name}" must be a string of hexadecimal digits, two per byte.') from error
+        fields[name] = data[name]
+    return fields
 
 
 def _instruction(index: int, item: Any) -> dict[str, Any]:
@@ -87,4 +114,4 @@ def _answer(text: str) -> str:
     return answer
 
 
-PARSERS: dict[str, Callable[[str], Any]] = {"source": parse_source, "assembly": parse_assembly}
+PARSERS: dict[str, Callable[[str], Any]] = {"source": parse_source, "assembly": parse_assembly, "raw": parse_raw}

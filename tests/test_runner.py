@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from fakes import GCD_PROGRAM, GCD_TESTS
+from fakes import ADD, GCD_PROGRAM, GCD_TESTS, as_raw_fields, compiled, raw_fields
 
 from sourceless.runner import RunResult, run_candidate
 
@@ -160,3 +160,53 @@ def test_assembled_bytecode_that_reads_an_unset_local_kills_only_the_worker() ->
     assert result.outcome == "interpreter_crash"
     assert "gcd(48, 18)" in result.detail
     assert result.instructions is not None
+
+
+LT_TESTS = [{"args": [1, 2], "expected": True}] * 3
+
+
+def lt_function(compare_argument: int) -> dict[str, Any]:
+    """Raw fields of lt(a, b): return a < b, with the given COMPARE_OP argument."""
+    units = [("RESUME", 0), ("LOAD_FAST", 0), ("LOAD_FAST", 1), ("COMPARE_OP", compare_argument), ("CACHE", 0)]
+    return raw_fields(*units, ("RETURN_VALUE", 0), name="lt")
+
+
+def test_raw_code_object_with_the_fields_of_compiler_output_passes() -> None:
+    result = run_candidate("raw", as_raw_fields(compiled(ADD)), name="add", argcount=2, tests=ADD.tests)
+
+    assert result.outcome == "pass", result.detail
+    assert ["BINARY_OP", "+"] in result.instructions
+
+
+def test_raw_fields_that_cpython_refuses_are_invalid_output() -> None:
+    fields = as_raw_fields(compiled(ADD)) | {"co_code": "80"}
+
+    result = run_candidate("raw", fields, name="add", argcount=2, tests=ADD.tests)
+
+    assert result.outcome == "invalid_output"
+    assert "co_code is malformed" in result.detail
+
+
+def test_raw_bytecode_that_pops_an_empty_stack_kills_only_the_worker() -> None:
+    fields = raw_fields(("RESUME", 0), *[("POP_TOP", 0)] * 64, ("RETURN_VALUE", 0), name="add")
+
+    result = run_candidate("raw", fields, name="add", argcount=2, tests=ADD.tests)
+
+    assert result.outcome == "interpreter_crash"
+    assert result.instructions is not None
+
+
+def test_raw_compare_op_as_emitted_by_the_compiler_keeps_working() -> None:
+    result = run_candidate("raw", lt_function(18), name="lt", argcount=2, tests=LT_TESTS)
+
+    assert result.outcome == "pass", result.detail
+
+
+def test_raw_compare_op_without_its_mask_bits_works_once_and_then_gives_wrong_results() -> None:
+    # 16 is all the dis documentation asks for: "<" with the result coerced to bool. The first call is right.
+    # Then the interpreter specializes the instruction to COMPARE_OP_INT, which tests the mask bits.
+    result = run_candidate("raw", lt_function(16), name="lt", argcount=2, tests=LT_TESTS)
+
+    assert result.outcome == "wrong_result"
+    assert result.tests_passed == 1
+    assert "lt(1, 2) returned False, expected True" in result.detail

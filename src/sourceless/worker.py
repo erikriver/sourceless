@@ -24,6 +24,7 @@ from typing import Any
 
 from sourceless.assembler import assemble
 from sourceless.listing import instruction_listing
+from sourceless.rawcode import build_raw as code_from_fields
 
 MAX_TEXT = 300  # longest repr or error message reported back
 
@@ -47,9 +48,15 @@ def build_assembly(payload: dict[str, Any], name: str, argcount: int) -> types.F
     return as_function(assemble(payload, name=name, argcount=argcount), name)
 
 
+def build_raw(payload: dict[str, Any], name: str, argcount: int) -> types.FunctionType:
+    """Path C: create the code object from the model's fields as they are."""
+    return as_function(code_from_fields(payload), name)
+
+
 BUILDERS: dict[str, Callable[[Any, str, int], types.FunctionType]] = {
     "source": build_source,
     "assembly": build_assembly,
+    "raw": build_raw,
 }
 
 

@@ -116,3 +116,51 @@ def compiled(task: Task) -> types.CodeType:
     """The code object compile() produces for a task's reference solution."""
     module = compile(task.reference, "<reference>", "exec")
     return next(c for c in module.co_consts if isinstance(c, types.CodeType) and c.co_name == task.name)
+
+
+def as_raw_fields(code: types.CodeType) -> dict[str, Any]:
+    """Compiler output rewritten in path C's format: every code object field, bytes as hex."""
+    return {
+        "co_argcount": code.co_argcount,
+        "co_posonlyargcount": code.co_posonlyargcount,
+        "co_kwonlyargcount": code.co_kwonlyargcount,
+        "co_nlocals": code.co_nlocals,
+        "co_stacksize": code.co_stacksize,
+        "co_flags": code.co_flags,
+        "co_code": code.co_code.hex(),
+        "co_consts": list(code.co_consts),
+        "co_names": list(code.co_names),
+        "co_varnames": list(code.co_varnames),
+        "co_freevars": list(code.co_freevars),
+        "co_cellvars": list(code.co_cellvars),
+        "co_filename": code.co_filename,
+        "co_name": code.co_name,
+        "co_qualname": code.co_qualname,
+        "co_firstlineno": code.co_firstlineno,
+        "co_linetable": code.co_linetable.hex(),
+        "co_exceptiontable": code.co_exceptiontable.hex(),
+    }
+
+
+def raw_fields(*units: tuple[str, int], name: str = "f") -> dict[str, Any]:
+    """Path C fields for a function f(a, b) whose bytecode is the given (opname, argument) code units."""
+    return {
+        "co_argcount": 2,
+        "co_posonlyargcount": 0,
+        "co_kwonlyargcount": 0,
+        "co_nlocals": 2,
+        "co_stacksize": 4,
+        "co_flags": 3,
+        "co_code": bytes(byte for opname, argument in units for byte in (dis.opmap[opname], argument)).hex(),
+        "co_consts": [],
+        "co_names": [],
+        "co_varnames": ["a", "b"],
+        "co_freevars": [],
+        "co_cellvars": [],
+        "co_filename": "<raw>",
+        "co_name": name,
+        "co_qualname": name,
+        "co_firstlineno": 1,
+        "co_linetable": "",
+        "co_exceptiontable": "",
+    }

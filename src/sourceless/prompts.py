@@ -90,6 +90,29 @@ write CACHE or EXTENDED_ARG instructions.
 Reply with exactly one fenced code block that contains the JSON object, and nothing else."""
 
 
+RAW_FORMAT = """\
+Output format: a JSON object with every field of the code object of the function.
+Do not write Python source code: produce the bytecode directly.
+No assembler or compiler will process your answer: the code object is created with exactly these values and
+then called.
+
+- "co_code": the bytecode as a string of hexadecimal digits, two bytes per code unit, cache entries included.
+- "co_consts": the constants that LOAD_CONST refers to, a list of numbers, strings, true, false or null.
+- "co_names": the names of the globals and built-ins that LOAD_GLOBAL refers to, a list of strings.
+- "co_varnames": the names of the local variables, a list of strings. The parameters come first, in order.
+- "co_argcount": the number of parameters. "co_posonlyargcount" and "co_kwonlyargcount": 0 for these functions.
+- "co_nlocals": the number of local variables. It must equal the length of co_varnames.
+- "co_stacksize": the largest number of values that are on the stack at the same time.
+- "co_flags": 3 for a plain function (CO_OPTIMIZED | CO_NEWLOCALS).
+- "co_freevars" and "co_cellvars": empty lists, because there are no closures.
+- "co_filename", "co_name" and "co_qualname": strings. Use the function name for the last two.
+- "co_firstlineno": an integer, for example 1.
+- "co_linetable" and "co_exceptiontable": strings of hexadecimal digits. Both may be empty: line numbers are
+  not checked, and the function has no exception handlers.
+
+Reply with exactly one fenced code block that contains the JSON object, and nothing else."""
+
+
 def bytecode_reference(numeric: bool) -> str:
     """Describe the bytecode of the running interpreter, from its own tables.
 
@@ -142,6 +165,7 @@ FORMATS = {
         "complete function definition, and nothing else."
     ),
     "assembly": ASSEMBLY_FORMAT + "\n\n" + bytecode_reference(numeric=False),
+    "raw": RAW_FORMAT + "\n\n" + bytecode_reference(numeric=True),
 }
 
 

@@ -8,9 +8,10 @@ import pytest
 from fakes import ADD
 
 from sourceless.prompts import bytecode_reference, task_prompt
+from sourceless.rawcode import RAW_FIELDS
 
 
-@pytest.mark.parametrize("path", ["source", "assembly"])
+@pytest.mark.parametrize("path", ["source", "assembly", "raw"])
 def test_every_path_shows_the_spec_and_signature_but_never_the_tests_or_the_reference(path: str) -> None:
     prompt = task_prompt(path, ADD)
 
@@ -27,6 +28,14 @@ def test_assembly_prompt_asks_for_bytecode_instead_of_python_source() -> None:
 
     assert "Do not write Python source code" in prompt
     assert bytecode_reference(numeric=False) in prompt
+
+
+def test_raw_prompt_asks_for_every_code_object_field_and_carries_the_numeric_reference() -> None:
+    prompt = task_prompt("raw", ADD)
+
+    assert "Do not write Python source code" in prompt
+    assert all(f'"{field}"' in prompt for field in RAW_FIELDS)
+    assert bytecode_reference(numeric=True) in prompt
 
 
 def test_reference_names_the_exact_interpreter() -> None:

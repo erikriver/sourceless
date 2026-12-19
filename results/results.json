@@ -9,13 +9,14 @@
     "tasks": 10,
     "paths": [
       "source",
-      "assembly"
+      "assembly",
+      "raw"
     ],
     "max_attempts": 4,
     "timeout_seconds": 10.0,
     "max_tokens": 16000,
     "thinking": "model default (the parameter is not sent)",
-    "finished_at": "2026-12-19T15:26:50+00:00"
+    "finished_at": "2026-12-19T15:33:41+00:00"
   },
   "summary": {
     "source": {
@@ -52,6 +53,25 @@
         "invalid_output": 0,
         "assembler_error": 0,
         "interpreter_crash": 0,
+        "wrong_result": 0,
+        "timeout": 0
+      }
+    },
+    "raw": {
+      "tasks": 10,
+      "passed_first_attempt": 1,
+      "passed_after_retries": 4,
+      "failed": 5,
+      "input_tokens": 148077,
+      "output_tokens": 33468,
+      "thinking_tokens": 24017,
+      "mean_opcode_similarity": 0.607,
+      "attempts": 31,
+      "attempts_with_thinking": 31,
+      "failed_attempts": {
+        "invalid_output": 22,
+        "assembler_error": 0,
+        "interpreter_crash": 4,
         "wrong_result": 0,
         "timeout": 0
       }
@@ -263,6 +283,126 @@
       ]
     },
     {
+      "task": "poly",
+      "path": "raw",
+      "passed": true,
+      "passed_first_attempt": false,
+      "passed_after_retries": true,
+      "failure_category": null,
+      "attempts_used": 2,
+      "input_tokens": 8921,
+      "output_tokens": 1117,
+      "thinking_tokens": 539,
+      "instruction_diff": {
+        "reference_instructions": 13,
+        "candidate_instructions": 11,
+        "opcode_similarity": 0.75,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW x",
+          "-BINARY_OP *",
+          "-LOAD_FAST_BORROW x",
+          "+LOAD_FAST x",
+          "-LOAD_FAST_BORROW x",
+          "+BINARY_OP +",
+          "+LOAD_FAST x",
+          "-BINARY_OP +"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "invalid_output",
+          "detail": "The reply is not valid JSON: Expecting ',' delimiter: line 2 column 153 (char 154)",
+          "tests_passed": 0,
+          "tests_total": 7,
+          "input_tokens": 4280,
+          "output_tokens": 525,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 229,
+          "raw_response": "results/raw/poly/raw/attempt-1-ab6226adae2b.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 2,
+          "outcome": "pass",
+          "detail": "All 7 tests passed.",
+          "tests_passed": 7,
+          "tests_total": 7,
+          "input_tokens": 4641,
+          "output_tokens": 592,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 310,
+          "raw_response": "results/raw/poly/raw/attempt-2-2ffa79cf1c78.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "3"
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "BINARY_OP",
+              "*"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "2"
+            ],
+            [
+              "BINARY_OP",
+              "+"
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "BINARY_OP",
+              "*"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "BINARY_OP",
+              "+"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 13,
+            "candidate_instructions": 11,
+            "opcode_similarity": 0.75,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW x",
+              "-BINARY_OP *",
+              "-LOAD_FAST_BORROW x",
+              "+LOAD_FAST x",
+              "-LOAD_FAST_BORROW x",
+              "+BINARY_OP +",
+              "+LOAD_FAST x",
+              "-BINARY_OP +"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "max_of_two",
       "path": "source",
       "passed": true,
@@ -441,6 +581,107 @@
               "+LOAD_FAST a",
               "+LOAD_FAST b",
               "+COMPARE_OP bool(>=)",
+              "-LOAD_FAST_BORROW a",
+              "+LOAD_FAST a",
+              "-LOAD_FAST_BORROW b",
+              "+LOAD_FAST b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task": "max_of_two",
+      "path": "raw",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 4279,
+      "output_tokens": 584,
+      "thinking_tokens": 321,
+      "instruction_diff": {
+        "reference_instructions": 9,
+        "candidate_instructions": 9,
+        "opcode_similarity": 0.556,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW a, b",
+          "-COMPARE_OP bool(>)",
+          "+LOAD_FAST a",
+          "+LOAD_FAST b",
+          "+COMPARE_OP bool(>=)",
+          "-NOT_TAKEN",
+          "-LOAD_FAST_BORROW a",
+          "+LOAD_FAST a",
+          "-LOAD_FAST_BORROW b",
+          "+LOAD_FAST b"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 7 tests passed.",
+          "tests_passed": 7,
+          "tests_total": 7,
+          "input_tokens": 4279,
+          "output_tokens": 584,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 321,
+          "raw_response": "results/raw/max_of_two/raw/attempt-1-c7a47887edf3.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "a"
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(>=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "LOAD_FAST",
+              "a"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 9,
+            "candidate_instructions": 9,
+            "opcode_similarity": 0.556,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW a, b",
+              "-COMPARE_OP bool(>)",
+              "+LOAD_FAST a",
+              "+LOAD_FAST b",
+              "+COMPARE_OP bool(>=)",
+              "-NOT_TAKEN",
               "-LOAD_FAST_BORROW a",
               "+LOAD_FAST a",
               "-LOAD_FAST_BORROW b",
@@ -681,6 +922,138 @@
       ]
     },
     {
+      "task": "sign",
+      "path": "raw",
+      "passed": true,
+      "passed_first_attempt": false,
+      "passed_after_retries": true,
+      "failure_category": null,
+      "attempts_used": 2,
+      "input_tokens": 9177,
+      "output_tokens": 1853,
+      "thinking_tokens": 1025,
+      "instruction_diff": {
+        "reference_instructions": 17,
+        "candidate_instructions": 15,
+        "opcode_similarity": 0.812,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW x",
+          "+LOAD_FAST x",
+          "-NOT_TAKEN",
+          "-LOAD_FAST_BORROW x",
+          "+LOAD_FAST x",
+          "-NOT_TAKEN"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "invalid_output",
+          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "tests_passed": 0,
+          "tests_total": 7,
+          "input_tokens": 4281,
+          "output_tokens": 1042,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 480,
+          "raw_response": "results/raw/sign/raw/attempt-1-be5847530401.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 2,
+          "outcome": "pass",
+          "detail": "All 7 tests passed.",
+          "tests_passed": 7,
+          "tests_total": 7,
+          "input_tokens": 4896,
+          "output_tokens": 811,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 545,
+          "raw_response": "results/raw/sign/raw/attempt-2-28645200f291.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(<)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "LOAD_CONST",
+              "-1"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(>)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 17,
+            "candidate_instructions": 15,
+            "opcode_similarity": 0.812,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW x",
+              "+LOAD_FAST x",
+              "-NOT_TAKEN",
+              "-LOAD_FAST_BORROW x",
+              "+LOAD_FAST x",
+              "-NOT_TAKEN"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "clamp",
       "path": "source",
       "passed": true,
@@ -911,6 +1284,184 @@
               "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, hi",
               "+LOAD_FAST x",
               "+LOAD_FAST hi",
+              "-LOAD_FAST_BORROW hi",
+              "+LOAD_FAST hi",
+              "-LOAD_FAST_BORROW x",
+              "+LOAD_FAST x"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task": "clamp",
+      "path": "raw",
+      "passed": true,
+      "passed_first_attempt": false,
+      "passed_after_retries": true,
+      "failure_category": null,
+      "attempts_used": 4,
+      "input_tokens": 19239,
+      "output_tokens": 2949,
+      "thinking_tokens": 1938,
+      "instruction_diff": {
+        "reference_instructions": 15,
+        "candidate_instructions": 15,
+        "opcode_similarity": 0.533,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, lo",
+          "+LOAD_FAST x",
+          "+LOAD_FAST lo",
+          "-NOT_TAKEN",
+          "-LOAD_FAST_BORROW lo",
+          "+LOAD_FAST lo",
+          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, hi",
+          "+LOAD_FAST x",
+          "+LOAD_FAST hi",
+          "-NOT_TAKEN",
+          "-LOAD_FAST_BORROW hi",
+          "+LOAD_FAST hi",
+          "-LOAD_FAST_BORROW x",
+          "+LOAD_FAST x"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "invalid_output",
+          "detail": "The reply is not valid JSON: Invalid control character at: line 2 column 89 (char 90)",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 4322,
+          "output_tokens": 730,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 458,
+          "raw_response": "results/raw/clamp/raw/attempt-1-bbfee9f8cb91.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 2,
+          "outcome": "invalid_output",
+          "detail": "The reply is not valid JSON: Invalid control character at: line 2 column 89 (char 90)",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 4655,
+          "output_tokens": 675,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 403,
+          "raw_response": "results/raw/clamp/raw/attempt-2-6c3c865eda57.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 3,
+          "outcome": "invalid_output",
+          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 4988,
+          "output_tokens": 660,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 427,
+          "raw_response": "results/raw/clamp/raw/attempt-3-3dc23ca3af5e.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 4,
+          "outcome": "pass",
+          "detail": "All 8 tests passed.",
+          "tests_passed": 8,
+          "tests_total": 8,
+          "input_tokens": 5274,
+          "output_tokens": 884,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 650,
+          "raw_response": "results/raw/clamp/raw/attempt-4-711c6fdca252.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "LOAD_FAST",
+              "lo"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(<)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "LOAD_FAST",
+              "lo"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "LOAD_FAST",
+              "hi"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(>)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "LOAD_FAST",
+              "hi"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 15,
+            "candidate_instructions": 15,
+            "opcode_similarity": 0.533,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, lo",
+              "+LOAD_FAST x",
+              "+LOAD_FAST lo",
+              "-NOT_TAKEN",
+              "-LOAD_FAST_BORROW lo",
+              "+LOAD_FAST lo",
+              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, hi",
+              "+LOAD_FAST x",
+              "+LOAD_FAST hi",
+              "-NOT_TAKEN",
               "-LOAD_FAST_BORROW hi",
               "+LOAD_FAST hi",
               "-LOAD_FAST_BORROW x",
@@ -1335,6 +1886,485 @@
       ]
     },
     {
+      "task": "is_leap_year",
+      "path": "raw",
+      "passed": false,
+      "passed_first_attempt": false,
+      "passed_after_retries": false,
+      "failure_category": "invalid_output",
+      "attempts_used": 4,
+      "input_tokens": 19693,
+      "output_tokens": 4269,
+      "thinking_tokens": 3029,
+      "instruction_diff": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "interpreter_crash",
+          "detail": "The Python interpreter died (SIGABRT) while running is_leap_year(2024). stderr: Fatal Python error: _PyEval_EvalFrameDefault: Executing a cache.",
+          "tests_passed": 0,
+          "tests_total": 9,
+          "input_tokens": 4333,
+          "output_tokens": 811,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 537,
+          "raw_response": "results/raw/is_leap_year/raw/attempt-1-e8a64b2f876b.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "4"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(!=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "LOAD_CONST",
+              "False"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 27,
+            "candidate_instructions": 11,
+            "opcode_similarity": 0.421,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW year",
+              "+LOAD_FAST year",
+              "+CACHE",
+              "-COMPARE_OP ==",
+              "-COPY 1",
+              "-TO_BOOL",
+              "+COMPARE_OP bool(!=)",
+              "-NOT_TAKEN",
+              "-POP_TOP",
+              "-LOAD_FAST_BORROW year",
+              "-LOAD_SMALL_INT 100",
+              "-BINARY_OP %",
+              "-LOAD_SMALL_INT 0",
+              "-COMPARE_OP !=",
+              "-COPY 1",
+              "-TO_BOOL",
+              "-POP_JUMP_IF_TRUE to L1",
+              "-NOT_TAKEN",
+              "-POP_TOP",
+              "-LOAD_FAST_BORROW year",
+              "-LOAD_CONST 400",
+              "-BINARY_OP %",
+              "-LOAD_SMALL_INT 0",
+              "-COMPARE_OP ==",
+              "+LOAD_CONST False",
+              "+LOAD_FAST year"
+            ]
+          }
+        },
+        {
+          "attempt": 2,
+          "outcome": "interpreter_crash",
+          "detail": "The Python interpreter died (SIGABRT) while running is_leap_year(2024). stderr: Fatal Python error: _PyEval_EvalFrameDefault: Executing a cache.",
+          "tests_passed": 0,
+          "tests_total": 9,
+          "input_tokens": 4701,
+          "output_tokens": 1026,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 700,
+          "raw_response": "results/raw/is_leap_year/raw/attempt-2-cc0c95b30e8e.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "4"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(!=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "LOAD_CONST",
+              "False"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "100"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(!=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "LOAD_CONST",
+              "True"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ],
+            [
+              "LOAD_CONST",
+              "400"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(==)"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 27,
+            "candidate_instructions": 29,
+            "opcode_similarity": 0.536,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW year",
+              "+LOAD_FAST year",
+              "+CACHE",
+              "+CACHE",
+              "-COMPARE_OP ==",
+              "-COPY 1",
+              "-TO_BOOL",
+              "+COMPARE_OP bool(!=)",
+              "-NOT_TAKEN",
+              "-POP_TOP",
+              "-LOAD_FAST_BORROW year",
+              "+LOAD_CONST False",
+              "+RETURN_VALUE",
+              "+LOAD_FAST year",
+              "+CACHE",
+              "+CACHE",
+              "-COMPARE_OP !=",
+              "-COPY 1",
+              "-TO_BOOL",
+              "-POP_JUMP_IF_TRUE to L1",
+              "-NOT_TAKEN",
+              "-POP_TOP",
+              "-LOAD_FAST_BORROW year",
+              "+COMPARE_OP bool(!=)",
+              "+POP_JUMP_IF_FALSE to L2",
+              "+LOAD_CONST True",
+              "+RETURN_VALUE",
+              "+LOAD_FAST year",
+              "+CACHE",
+              "+CACHE",
+              "-COMPARE_OP ==",
+              "+COMPARE_OP bool(==)"
+            ]
+          }
+        },
+        {
+          "attempt": 3,
+          "outcome": "interpreter_crash",
+          "detail": "The Python interpreter died (SIGABRT) while running is_leap_year(2024). stderr: Fatal Python error: _PyEval_EvalFrameDefault: Executing a cache.",
+          "tests_passed": 0,
+          "tests_total": 9,
+          "input_tokens": 5121,
+          "output_tokens": 1083,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 760,
+          "raw_response": "results/raw/is_leap_year/raw/attempt-3-4a3f68af5e2f.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "4"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(!=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "LOAD_CONST",
+              "False"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "100"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(!=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "LOAD_CONST",
+              "True"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ],
+            [
+              "LOAD_CONST",
+              "400"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "LOAD_FAST_CHECK",
+              "year"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 27,
+            "candidate_instructions": 31,
+            "opcode_similarity": 0.414,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW year",
+              "+LOAD_FAST year",
+              "+CACHE",
+              "+CACHE",
+              "-COMPARE_OP ==",
+              "-COPY 1",
+              "-TO_BOOL",
+              "+COMPARE_OP bool(!=)",
+              "-NOT_TAKEN",
+              "-POP_TOP",
+              "-LOAD_FAST_BORROW year",
+              "+LOAD_CONST False",
+              "+RETURN_VALUE",
+              "+LOAD_FAST year",
+              "+CACHE",
+              "+CACHE",
+              "-COMPARE_OP !=",
+              "-COPY 1",
+              "-TO_BOOL",
+              "-POP_JUMP_IF_TRUE to L1",
+              "-NOT_TAKEN",
+              "-POP_TOP",
+              "-LOAD_FAST_BORROW year",
+              "+COMPARE_OP bool(!=)",
+              "+POP_JUMP_IF_FALSE to L2",
+              "+LOAD_CONST True",
+              "+RETURN_VALUE",
+              "+LOAD_FAST year",
+              "+CACHE",
+              "-LOAD_SMALL_INT 0",
+              "-COMPARE_OP ==",
+              "-RETURN_VALUE",
+              "+CACHE",
+              "+CACHE",
+              "+CACHE",
+              "+LOAD_FAST_CHECK year",
+              "+CACHE",
+              "+CACHE"
+            ]
+          }
+        },
+        {
+          "attempt": 4,
+          "outcome": "invalid_output",
+          "detail": "ValueError: code: co_code is malformed",
+          "tests_passed": 0,
+          "tests_total": 9,
+          "input_tokens": 5538,
+          "output_tokens": 1349,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 1032,
+          "raw_response": "results/raw/is_leap_year/raw/attempt-4-c807a137031d.json",
+          "instructions": null,
+          "instruction_diff": null
+        }
+      ]
+    },
+    {
       "task": "gcd",
       "path": "source",
       "passed": true,
@@ -1557,6 +2587,154 @@
               "+LOAD_FAST b",
               "+LOAD_SMALL_INT 0",
               "+COMPARE_OP bool(!=)",
+              "-LOAD_FAST_LOAD_FAST b, a",
+              "-LOAD_FAST_BORROW b",
+              "+LOAD_FAST b",
+              "+LOAD_FAST a",
+              "+LOAD_FAST b",
+              "-STORE_FAST_STORE_FAST b, a",
+              "+STORE_FAST b",
+              "+STORE_FAST a",
+              "-LOAD_FAST_BORROW a",
+              "+LOAD_FAST a"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task": "gcd",
+      "path": "raw",
+      "passed": true,
+      "passed_first_attempt": false,
+      "passed_after_retries": true,
+      "failure_category": null,
+      "attempts_used": 2,
+      "input_tokens": 9026,
+      "output_tokens": 1764,
+      "thinking_tokens": 1211,
+      "instruction_diff": {
+        "reference_instructions": 12,
+        "candidate_instructions": 14,
+        "opcode_similarity": 0.385,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW b",
+          "-TO_BOOL",
+          "+LOAD_FAST b",
+          "+LOAD_SMALL_INT 0",
+          "+COMPARE_OP bool(!=)",
+          "-NOT_TAKEN",
+          "-LOAD_FAST_LOAD_FAST b, a",
+          "-LOAD_FAST_BORROW b",
+          "+LOAD_FAST b",
+          "+LOAD_FAST a",
+          "+LOAD_FAST b",
+          "-STORE_FAST_STORE_FAST b, a",
+          "+STORE_FAST b",
+          "+STORE_FAST a",
+          "-LOAD_FAST_BORROW a",
+          "+LOAD_FAST a"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "invalid_output",
+          "detail": "ValueError: code: co_code is malformed",
+          "tests_passed": 0,
+          "tests_total": 9,
+          "input_tokens": 4354,
+          "output_tokens": 807,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 532,
+          "raw_response": "results/raw/gcd/raw/attempt-1-593f7c20f5e0.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 2,
+          "outcome": "pass",
+          "detail": "All 9 tests passed.",
+          "tests_passed": 9,
+          "tests_total": 9,
+          "input_tokens": 4672,
+          "output_tokens": 957,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 679,
+          "raw_response": "results/raw/gcd/raw/attempt-2-a8fa44f988f2.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(!=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "LOAD_FAST",
+              "a"
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "STORE_FAST",
+              "b"
+            ],
+            [
+              "STORE_FAST",
+              "a"
+            ],
+            [
+              "JUMP_BACKWARD",
+              "to L1"
+            ],
+            [
+              "LOAD_FAST",
+              "a"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 12,
+            "candidate_instructions": 14,
+            "opcode_similarity": 0.385,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW b",
+              "-TO_BOOL",
+              "+LOAD_FAST b",
+              "+LOAD_SMALL_INT 0",
+              "+COMPARE_OP bool(!=)",
+              "-NOT_TAKEN",
               "-LOAD_FAST_LOAD_FAST b, a",
               "-LOAD_FAST_BORROW b",
               "+LOAD_FAST b",
@@ -1839,6 +3017,81 @@
               "+LOAD_FAST result"
             ]
           }
+        }
+      ]
+    },
+    {
+      "task": "factorial",
+      "path": "raw",
+      "passed": false,
+      "passed_first_attempt": false,
+      "passed_after_retries": false,
+      "failure_category": "invalid_output",
+      "attempts_used": 4,
+      "input_tokens": 19327,
+      "output_tokens": 4049,
+      "thinking_tokens": 2839,
+      "instruction_diff": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "invalid_output",
+          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "tests_passed": 0,
+          "tests_total": 7,
+          "input_tokens": 4290,
+          "output_tokens": 941,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 628,
+          "raw_response": "results/raw/factorial/raw/attempt-1-d6925569a0a2.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 2,
+          "outcome": "invalid_output",
+          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "tests_passed": 0,
+          "tests_total": 7,
+          "input_tokens": 4656,
+          "output_tokens": 1022,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 707,
+          "raw_response": "results/raw/factorial/raw/attempt-2-7b0fde5f818a.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 3,
+          "outcome": "invalid_output",
+          "detail": "ValueError: code: co_code is malformed",
+          "tests_passed": 0,
+          "tests_total": 7,
+          "input_tokens": 5024,
+          "output_tokens": 1019,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 729,
+          "raw_response": "results/raw/factorial/raw/attempt-3-4c36bf61ab9d.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 4,
+          "outcome": "invalid_output",
+          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "tests_passed": 0,
+          "tests_total": 7,
+          "input_tokens": 5357,
+          "output_tokens": 1067,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 775,
+          "raw_response": "results/raw/factorial/raw/attempt-4-cccf0793d5f0.json",
+          "instructions": null,
+          "instruction_diff": null
         }
       ]
     },
@@ -2133,6 +3386,81 @@
               "+LOAD_FAST a"
             ]
           }
+        }
+      ]
+    },
+    {
+      "task": "fibonacci",
+      "path": "raw",
+      "passed": false,
+      "passed_first_attempt": false,
+      "passed_after_retries": false,
+      "failure_category": "invalid_output",
+      "attempts_used": 4,
+      "input_tokens": 19463,
+      "output_tokens": 4343,
+      "thinking_tokens": 3098,
+      "instruction_diff": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "invalid_output",
+          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 4320,
+          "output_tokens": 1094,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 784,
+          "raw_response": "results/raw/fibonacci/raw/attempt-1-2e052479920d.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 2,
+          "outcome": "invalid_output",
+          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 4681,
+          "output_tokens": 1038,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 727,
+          "raw_response": "results/raw/fibonacci/raw/attempt-2-9900ef73439a.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 3,
+          "outcome": "invalid_output",
+          "detail": "The reply is not valid JSON: Invalid control character at: line 2 column 139 (char 140)",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 5045,
+          "output_tokens": 1118,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 805,
+          "raw_response": "results/raw/fibonacci/raw/attempt-3-d7b6e50468b0.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 4,
+          "outcome": "invalid_output",
+          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 5417,
+          "output_tokens": 1093,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 782,
+          "raw_response": "results/raw/fibonacci/raw/attempt-4-9b408c7f39f9.json",
+          "instructions": null,
+          "instruction_diff": null
         }
       ]
     },
@@ -2513,6 +3841,169 @@
               "+LOAD_FAST steps"
             ]
           }
+        }
+      ]
+    },
+    {
+      "task": "collatz_steps",
+      "path": "raw",
+      "passed": false,
+      "passed_first_attempt": false,
+      "passed_after_retries": false,
+      "failure_category": "invalid_output",
+      "attempts_used": 4,
+      "input_tokens": 19612,
+      "output_tokens": 5828,
+      "thinking_tokens": 4489,
+      "instruction_diff": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "invalid_output",
+          "detail": "ValueError: code: co_code is malformed",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 4323,
+          "output_tokens": 1367,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 1010,
+          "raw_response": "results/raw/collatz_steps/raw/attempt-1-2a3464dd3389.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 2,
+          "outcome": "invalid_output",
+          "detail": "ValueError: code: co_code is malformed",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 4722,
+          "output_tokens": 1351,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 1003,
+          "raw_response": "results/raw/collatz_steps/raw/attempt-2-24ccf06155fa.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 3,
+          "outcome": "interpreter_crash",
+          "detail": "The Python interpreter died (exit code 0) while running collatz_steps(1).",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 5113,
+          "output_tokens": 1435,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 1150,
+          "raw_response": "results/raw/collatz_steps/raw/attempt-3-50b1a2d3f247.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "STORE_FAST",
+              "steps"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(!=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "2"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(==)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 33,
+            "candidate_instructions": 13,
+            "opcode_similarity": 0.478,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW n",
+              "+LOAD_FAST n",
+              "-POP_JUMP_IF_FALSE to L4",
+              "-NOT_TAKEN",
+              "-LOAD_FAST_BORROW n",
+              "+POP_JUMP_IF_FALSE to L2",
+              "+LOAD_FAST n",
+              "-POP_JUMP_IF_FALSE to L2",
+              "-NOT_TAKEN",
+              "-LOAD_FAST_BORROW n",
+              "-LOAD_SMALL_INT 2",
+              "-BINARY_OP //",
+              "-STORE_FAST n",
+              "-JUMP_FORWARD to L3",
+              "-LOAD_SMALL_INT 3",
+              "-LOAD_FAST_BORROW n",
+              "-BINARY_OP *",
+              "-LOAD_SMALL_INT 1",
+              "-BINARY_OP +",
+              "-STORE_FAST n",
+              "-LOAD_FAST_BORROW steps",
+              "-LOAD_SMALL_INT 1",
+              "-BINARY_OP +=",
+              "-STORE_FAST steps",
+              "-JUMP_BACKWARD to L1",
+              "-LOAD_FAST_BORROW steps",
+              "-RETURN_VALUE",
+              "+POP_JUMP_IF_FALSE to L1"
+            ]
+          }
+        },
+        {
+          "attempt": 4,
+          "outcome": "invalid_output",
+          "detail": "The reply is not valid JSON: Invalid control character at: line 2 column 54 (char 55)",
+          "tests_passed": 0,
+          "tests_total": 8,
+          "input_tokens": 5454,
+          "output_tokens": 1675,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 1326,
+          "raw_response": "results/raw/collatz_steps/raw/attempt-4-451148af22d6.json",
+          "instructions": null,
+          "instruction_diff": null
         }
       ]
     },
@@ -2911,6 +4402,81 @@
               "+STORE_FAST i"
             ]
           }
+        }
+      ]
+    },
+    {
+      "task": "is_prime",
+      "path": "raw",
+      "passed": false,
+      "passed_first_attempt": false,
+      "passed_after_retries": false,
+      "failure_category": "invalid_output",
+      "attempts_used": 4,
+      "input_tokens": 19340,
+      "output_tokens": 6712,
+      "thinking_tokens": 5528,
+      "instruction_diff": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "invalid_output",
+          "detail": "ValueError: code: co_code is malformed",
+          "tests_passed": 0,
+          "tests_total": 13,
+          "input_tokens": 4313,
+          "output_tokens": 1418,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 1089,
+          "raw_response": "results/raw/is_prime/raw/attempt-1-044c0f5e148f.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 2,
+          "outcome": "invalid_output",
+          "detail": "ValueError: code: co_code is malformed",
+          "tests_passed": 0,
+          "tests_total": 13,
+          "input_tokens": 4682,
+          "output_tokens": 1694,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 1409,
+          "raw_response": "results/raw/is_prime/raw/attempt-2-da502a092ca5.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 3,
+          "outcome": "invalid_output",
+          "detail": "ValueError: code: co_code is malformed",
+          "tests_passed": 0,
+          "tests_total": 13,
+          "input_tokens": 5010,
+          "output_tokens": 1695,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 1413,
+          "raw_response": "results/raw/is_prime/raw/attempt-3-2f28fb05a8b3.json",
+          "instructions": null,
+          "instruction_diff": null
+        },
+        {
+          "attempt": 4,
+          "outcome": "invalid_output",
+          "detail": "ValueError: code: co_code is malformed",
+          "tests_passed": 0,
+          "tests_total": 13,
+          "input_tokens": 5335,
+          "output_tokens": 1905,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 1617,
+          "raw_response": "results/raw/is_prime/raw/attempt-4-7bba96c41bcb.json",
+          "instructions": null,
+          "instruction_diff": null
         }
       ]
     }

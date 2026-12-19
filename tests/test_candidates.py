@@ -102,3 +102,63 @@ def test_unknown_keys_such_as_comments_are_dropped() -> None:
 def test_malformed_assembly_reply_is_invalid_output(reply: str, message: str) -> None:
     with pytest.raises(InvalidOutput, match=message):
         parse("assembly", reply)
+
+
+RAW = {
+    "co_argcount": 2,
+    "co_posonlyargcount": 0,
+    "co_kwonlyargcount": 0,
+    "co_nlocals": 2,
+    "co_stacksize": 2,
+    "co_flags": 3,
+    "co_code": "8000 5600 2300",
+    "co_consts": [None, 7],
+    "co_names": ["range"],
+    "co_varnames": ["a", "b"],
+    "co_freevars": [],
+    "co_cellvars": [],
+    "co_filename": "<raw>",
+    "co_name": "f",
+    "co_qualname": "f",
+    "co_firstlineno": 1,
+    "co_linetable": "",
+    "co_exceptiontable": "",
+}
+
+
+def test_raw_fields_are_read_from_the_fenced_json() -> None:
+    assert parse("raw", as_reply(RAW)) == RAW
+
+
+def test_unknown_raw_keys_are_dropped() -> None:
+    assert parse("raw", as_reply({**RAW, "co_lnotab": "00", "comment": "hi"})) == RAW
+
+
+@pytest.mark.parametrize(
+    ("reply", "message"),
+    [
+        ("no json here", "JSON"),
+        (as_reply(without(RAW, "co_stacksize")), "co_stacksize"),
+        (as_reply({**RAW, "co_code": "80zz"}), "co_code"),
+        (as_reply({**RAW, "co_code": [128, 0]}), "co_code"),
+        (as_reply({**RAW, "co_argcount": "2"}), "co_argcount"),
+        (as_reply({**RAW, "co_flags": True}), "co_flags"),
+        (as_reply({**RAW, "co_names": [1]}), "co_names"),
+        (as_reply({**RAW, "co_consts": [[1, 2]]}), "co_consts"),
+        (as_reply({**RAW, "co_name": None}), "co_name"),
+    ],
+    ids=[
+        "not JSON",
+        "missing field",
+        "co_code that is not hexadecimal",
+        "co_code that is not a string",
+        "number given as a string",
+        "boolean where an integer belongs",
+        "name that is not a string",
+        "nested constant",
+        "missing text",
+    ],
+)
+def test_malformed_raw_reply_is_invalid_output(reply: str, message: str) -> None:
+    with pytest.raises(InvalidOutput, match=message):
+        parse("raw", reply)
