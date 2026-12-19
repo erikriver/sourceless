@@ -1,0 +1,116 @@
+"""The runner executes candidates in a child process and classifies what happened. No LLM involved."""
+
+from typing import Any
+
+from sourceless.runner import RunResult, run_candidate
+
+ADD_TESTS = [{"args": [1, 2], "expected": 3}, {"args": [-5, 5], "expected": 0}, {"args": [10, 20], "expected": 30}]
+
+
+def run_source(source: str, tests: list[dict[str, Any]] = ADD_TESTS, name: str = "add", **kwargs: Any) -> RunResult:
+    return run_candidate("source", source, name=name, argcount=len(tests[0]["args"]), tests=tests, **kwargs)
+
+
+def test_correct_source_passes() -> None:
+    result = run_source("def add(a, b):\n    return a + b\n")
+
+    assert result.outcome == "pass"
+    assert (result.tests_passed, result.tests_total) == (3, 3)
+
+
+def test_built_candidate_reports_its_instructions() -> None:
+    result = run_source("def add(a, b):\n    return a + b\n")
+
+    assert result.instructions is not None
+    assert result.instructions[0] == ["RESUME", "0"]
+    assert ["BINARY_OP", "+"] in result.instructions
+    assert result.instructions[-1] == ["RETURN_VALUE", ""]
+
+
+def test_wrong_value_is_wrong_result_and_names_the_failing_call() -> None:
+    result = run_source("def add(a, b):\n    return a + b + 1\n")
+
+    assert result.outcome == "wrong_result"
+    assert "add(1, 2) returned 4, expected 3" in result.detail
+    assert (result.tests_passed, result.tests_total) == (0, 3)
+
+
+def test_tests_keep_running_after_a_failure() -> None:
+    result = run_source("def add(a, b):\n    return 3 if a == 1 else a + b + 1\n")
+
+    assert result.outcome == "wrong_result"
+    assert (result.tests_passed, result.tests_total) == (1, 3)
+    assert "add(-5, 5) returned 1, expected 0" in result.detail
+
+
+def test_result_of_the_wrong_type_is_wrong_result() -> None:
+    tests = [{"args": [2], "expected": True}, {"args": [3], "expected": False}]
+
+    result = run_source("def is_even(n):\n    return 1 - n % 2\n", tests=tests, name="is_even")
+
+    assert result.outcome == "wrong_result"
+    assert "is_even(2) returned 1, expected True" in result.detail
+
+
+def test_exception_in_candidate_is_wrong_result() -> None:
+    result = run_source("def add(a, b):\n    return a // 0\n")
+
+    assert result.outcome == "wrong_result"
+    assert "add(1, 2) raised ZeroDivisionError" in result.detail
+
+
+def test_syntax_error_is_invalid_output() -> None:
+    result = run_source("def add(a, b)\n    return a + b\n")
+
+    assert result.outcome == "invalid_output"
+    assert "SyntaxError" in result.detail
+    assert result.instructions is None
+
+
+def test_source_without_the_function_is_invalid_output() -> None:
+    result = run_source("def plus(a, b):\n    return a + b\n")
+
+    assert result.outcome == "invalid_output"
+    assert "add" in result.detail
+
+
+def test_infinite_loop_is_timeout() -> None:
+    result = run_source("def add(a, b):\n    while True:\n        pass\n", timeout=1.0)
+
+    assert result.outcome == "timeout"
+    assert "add(1, 2)" in result.detail
+
+
+def test_segfault_is_interpreter_crash_and_the_parent_survives() -> None:
+    source = "def add(a, b):\n    import ctypes\n    return ctypes.string_at(0)\n"
+
+    result = run_source(source)
+
+    assert result.outcome == "interpreter_crash"
+    assert "SIG" in result.detail
+    assert "add(1, 2)" in result.detail
+
+
+def test_crash_after_some_tests_reports_the_call_that_crashed() -> None:
+    source = "def add(a, b):\n    if a == 10:\n        import os\n        os.abort()\n    return a + b\n"
+
+    result = run_source(source)
+
+    assert result.outcome == "interpreter_crash"
+    assert "add(10, 20)" in result.detail
+    assert result.tests_passed == 2
+
+
+def test_candidate_printing_does_not_corrupt_the_protocol() -> None:
+    result = run_source('def add(a, b):\n    print(\'{"event": "done"}\')\n    return a + b\n')
+
+    assert result.outcome == "pass"
+
+
+def test_child_does_not_inherit_the_parent_environment(monkeypatch: Any) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "secret-value")
+    source = 'def leak(n):\n    import os\n    return len(os.environ.get("ANTHROPIC_API_KEY", "")) + n\n'
+
+    result = run_source(source, tests=[{"args": [0], "expected": 0}], name="leak")
+
+    assert result.outcome == "pass"

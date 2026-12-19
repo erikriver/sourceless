@@ -1,0 +1,39 @@
+[project]
+name = "sourceless"
+version = "0.1.0"
+description = "Experiment: can an LLM emit CPython bytecode straight from natural language, without writing Python source?"
+readme = "README.md"
+authors = [
+    { name = "Erik Rivera", email = "erik.river@gmail.com" }
+]
+# Bytecode is specific to one CPython version: every opcode number, cache size and code object field used here
+# was checked against this exact interpreter. Do not loosen this pin without re-checking them.
+requires-python = "==3.14.6"
+dependencies = [
+    "anthropic>=2.23,<3",
+    "bytecode==0.19.3",
+]
+
+[project.scripts]
+experiment = "sourceless.experiment:main"
+report = "sourceless.report:main"
+
+[build-system]
+requires = ["uv_build>=0.11.21,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+# PEP 8 (pycodestyle), pyflakes and import order.
+select = ["E", "W", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
