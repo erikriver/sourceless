@@ -1,5 +1,7 @@
 """Stand-ins shared by the tests: a tiny task, a scripted model and hand-made run records."""
 
+import dis
+import types
 from typing import Any
 
 from sourceless.llm import Reply
@@ -53,6 +55,64 @@ def run_record(task: str, path: str, outcomes: list[str], similarity: float | No
         "attempts_used": len(outcomes),
         "input_tokens": 100 * len(outcomes),
         "output_tokens": 10 * len(outcomes),
+        "thinking_tokens": 40 * len(outcomes),
         "instruction_diff": diff,
         "attempts": [{"outcome": outcome, "thinking_blocks": 1, "thinking_tokens": 40} for outcome in outcomes],
     }
+
+
+# Euclid's algorithm in path B's format, instruction for instruction the same as demo/handmade.py.
+GCD_PROGRAM: dict[str, Any] = {
+    "varnames": ["a", "b"],
+    "consts": [],
+    "names": [],
+    "instructions": [
+        {"op": "RESUME", "arg": 0},
+        {"op": "LOAD_FAST", "arg": 1, "label": "loop"},
+        {"op": "TO_BOOL"},
+        {"op": "POP_JUMP_IF_FALSE", "arg": "done"},
+        {"op": "LOAD_FAST", "arg": 1},
+        {"op": "LOAD_FAST", "arg": 0},
+        {"op": "LOAD_FAST", "arg": 1},
+        {"op": "BINARY_OP", "arg": 6},
+        {"op": "STORE_FAST", "arg": 1},
+        {"op": "STORE_FAST", "arg": 0},
+        {"op": "JUMP_BACKWARD", "arg": "loop"},
+        {"op": "LOAD_FAST", "arg": 0, "label": "done"},
+        {"op": "RETURN_VALUE"},
+    ],
+}
+GCD_TESTS = [{"args": [48, 18], "expected": 6}, {"args": [17, 5], "expected": 1}, {"args": [0, 9], "expected": 9}]
+
+
+def program(*instructions: dict[str, Any], varnames: tuple[str, ...] = ("a", "b")) -> dict[str, Any]:
+    """A path B program with the given instructions and small default tables."""
+    return {"varnames": list(varnames), "consts": [10, 20], "names": ["range"], "instructions": list(instructions)}
+
+
+def as_program(code: types.CodeType) -> dict[str, Any]:
+    """Compiler output rewritten in path B's format: real opargs, and labels instead of jump offsets."""
+    instructions = [ins for ins in dis.get_instructions(code) if ins.opname != "EXTENDED_ARG"]
+    targets = {ins.jump_target for ins in instructions if ins.jump_target is not None}
+    items = []
+    for ins in instructions:
+        item: dict[str, Any] = {"op": ins.opname}
+        if ins.jump_target is not None:
+            item["arg"] = f"L{ins.jump_target}"
+        elif ins.arg is not None:
+            item["arg"] = ins.arg
+        if ins.offset in targets:
+            item["label"] = f"L{ins.offset}"
+        items.append(item)
+    return {
+        "varnames": list(code.co_varnames),
+        "consts": list(code.co_consts),
+        "names": list(code.co_names),
+        "instructions": items,
+    }
+
+
+def compiled(task: Task) -> types.CodeType:
+    """The code object compile() produces for a task's reference solution."""
+    module = compile(task.reference, "<reference>", "exec")
+    return next(c for c in module.co_consts if isinstance(c, types.CodeType) and c.co_name == task.name)

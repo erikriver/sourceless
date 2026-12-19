@@ -43,6 +43,7 @@ def render(results: dict[str, Any]) -> str:
                 "Failed",
                 "Input tokens",
                 "Output tokens",
+                "of which thinking",
                 "Mean opcode similarity",
             ],
             [
@@ -53,6 +54,7 @@ def render(results: dict[str, Any]) -> str:
                     f"{summary[path]['failed']}/{summary[path]['tasks']}",
                     f"{summary[path]['input_tokens']:,}",
                     f"{summary[path]['output_tokens']:,}",
+                    f"{summary[path]['thinking_tokens']:,}",
                     _similarity(summary[path]["mean_opcode_similarity"]),
                 ]
                 for path in paths

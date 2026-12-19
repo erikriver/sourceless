@@ -61,6 +61,7 @@ def solve(task: Task, path: str, llm: Model, reference: Listing, timeout: float 
         "attempts_used": len(attempts),
         "input_tokens": sum(attempt["input_tokens"] for attempt in attempts),
         "output_tokens": sum(attempt["output_tokens"] for attempt in attempts),
+        "thinking_tokens": sum(attempt["thinking_tokens"] for attempt in attempts),
         "instruction_diff": last["instruction_diff"],
         "attempts": attempts,
     }

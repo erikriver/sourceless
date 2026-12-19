@@ -55,7 +55,7 @@ def test_gives_up_after_the_first_attempt_plus_three_retries() -> None:
 def test_tokens_are_summed_over_all_attempts() -> None:
     record = run(ScriptedModel(BAD, BAD, GOOD))
 
-    assert (record["input_tokens"], record["output_tokens"]) == (300, 30)
+    assert (record["input_tokens"], record["output_tokens"], record["thinking_tokens"]) == (300, 30, 0)
 
 
 def test_reply_that_cannot_be_parsed_is_invalid_output() -> None:

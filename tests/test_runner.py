@@ -2,6 +2,8 @@
 
 from typing import Any
 
+from fakes import GCD_PROGRAM, GCD_TESTS
+
 from sourceless.runner import RunResult, run_candidate
 
 ADD_TESTS = [{"args": [1, 2], "expected": 3}, {"args": [-5, 5], "expected": 0}, {"args": [10, 20], "expected": 30}]
@@ -114,3 +116,47 @@ def test_child_does_not_inherit_the_parent_environment(monkeypatch: Any) -> None
     result = run_source(source, tests=[{"args": [0], "expected": 0}], name="leak")
 
     assert result.outcome == "pass"
+
+
+def run_assembly(program: dict[str, Any], **kwargs: Any) -> RunResult:
+    return run_candidate("assembly", program, name="gcd", argcount=2, tests=GCD_TESTS, **kwargs)
+
+
+def test_assembled_program_passes() -> None:
+    result = run_assembly(GCD_PROGRAM)
+
+    assert result.outcome == "pass", result.detail
+    assert ["JUMP_BACKWARD", "to L1"] in result.instructions
+
+
+def test_program_the_assembler_rejects_is_assembler_error() -> None:
+    broken = {**GCD_PROGRAM, "instructions": [*GCD_PROGRAM["instructions"], {"op": "JUMP_FORWARD", "arg": "nowhere"}]}
+
+    result = run_assembly(broken)
+
+    assert result.outcome == "assembler_error"
+    assert "undefined label 'nowhere'" in result.detail
+    assert result.instructions is None
+
+
+def test_assembled_bytecode_that_reads_an_unset_local_kills_only_the_worker() -> None:
+    # The stack discipline is fine, so the assembler accepts it. But local c is never assigned and LOAD_FAST
+    # does not check: BINARY_OP gets a null pointer. CPython does not verify bytecode.
+    unset_local = {
+        "varnames": ["a", "b", "c"],
+        "consts": [],
+        "names": [],
+        "instructions": [
+            {"op": "RESUME", "arg": 0},
+            {"op": "LOAD_FAST", "arg": 2},
+            {"op": "LOAD_FAST", "arg": 2},
+            {"op": "BINARY_OP", "arg": 0},
+            {"op": "RETURN_VALUE"},
+        ],
+    }
+
+    result = run_assembly(unset_local)
+
+    assert result.outcome == "interpreter_crash"
+    assert "gcd(48, 18)" in result.detail
+    assert result.instructions is not None

@@ -17,7 +17,7 @@ from sourceless.metrics import reference_listing, summarize
 from sourceless.runner import DEFAULT_TIMEOUT
 from sourceless.tasks import Task, load_tasks
 
-PATHS = ("source",)
+PATHS = ("source", "assembly")
 RESULTS_DIR = Path("results")  # relative to where the command runs: the repository root
 
 

@@ -70,6 +70,7 @@ def test_summary_counts_passes_failures_tokens_and_failed_attempts_per_path() ->
         "failed": 0,
         "input_tokens": 300,
         "output_tokens": 30,
+        "thinking_tokens": 120,
         "mean_opcode_similarity": 0.75,
         "attempts": 3,
         "attempts_with_thinking": 3,

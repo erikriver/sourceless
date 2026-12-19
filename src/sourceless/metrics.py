@@ -53,6 +53,7 @@ def summarize(runs: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
             "failed": sum(not run["passed"] for run in of_path),
             "input_tokens": sum(run["input_tokens"] for run in of_path),
             "output_tokens": sum(run["output_tokens"] for run in of_path),
+            "thinking_tokens": sum(run["thinking_tokens"] for run in of_path),  # already part of output_tokens
             "mean_opcode_similarity": round(sum(similarities) / len(similarities), 3) if similarities else None,
             "attempts": len(attempts),
             "attempts_with_thinking": sum(

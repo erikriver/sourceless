@@ -40,8 +40,8 @@ def test_report_names_the_model_and_interpreter() -> None:
 def test_summary_table_has_one_row_per_path() -> None:
     report = render(RESULTS)
 
-    assert "| source | 1/2 | 1/2 | 0/2 | 300 | 30 | 0.75 |" in report
-    assert "| raw | 0/2 | 1/2 | 1/2 | 700 | 70 | 0.80 |" in report
+    assert "| source | 1/2 | 1/2 | 0/2 | 300 | 30 | 120 | 0.75 |" in report
+    assert "| raw | 0/2 | 1/2 | 1/2 | 700 | 70 | 280 | 0.80 |" in report
 
 
 def test_task_table_shows_the_passing_attempt_or_the_last_failure() -> None:

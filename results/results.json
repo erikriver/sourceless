@@ -8,13 +8,14 @@
     "bytecode_library": "0.19.3",
     "tasks": 10,
     "paths": [
-      "source"
+      "source",
+      "assembly"
     ],
     "max_attempts": 4,
     "timeout_seconds": 10.0,
     "max_tokens": 16000,
     "thinking": "model default (the parameter is not sent)",
-    "finished_at": "2026-12-19T15:15:40+00:00"
+    "finished_at": "2026-12-19T15:26:50+00:00"
   },
   "summary": {
     "source": {
@@ -24,9 +25,29 @@
       "failed": 0,
       "input_tokens": 2625,
       "output_tokens": 558,
+      "thinking_tokens": 0,
       "mean_opcode_similarity": 0.896,
       "attempts": 10,
       "attempts_with_thinking": 0,
+      "failed_attempts": {
+        "invalid_output": 0,
+        "assembler_error": 0,
+        "interpreter_crash": 0,
+        "wrong_result": 0,
+        "timeout": 0
+      }
+    },
+    "assembly": {
+      "tasks": 10,
+      "passed_first_attempt": 10,
+      "passed_after_retries": 0,
+      "failed": 0,
+      "input_tokens": 36005,
+      "output_tokens": 7006,
+      "thinking_tokens": 1930,
+      "mean_opcode_similarity": 0.706,
+      "attempts": 10,
+      "attempts_with_thinking": 5,
       "failed_attempts": {
         "invalid_output": 0,
         "assembler_error": 0,
@@ -47,6 +68,7 @@
       "attempts_used": 1,
       "input_tokens": 233,
       "output_tokens": 38,
+      "thinking_tokens": 0,
       "instruction_diff": {
         "reference_instructions": 13,
         "candidate_instructions": 13,
@@ -132,6 +154,115 @@
       ]
     },
     {
+      "task": "poly",
+      "path": "assembly",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 3571,
+      "output_tokens": 323,
+      "thinking_tokens": 0,
+      "instruction_diff": {
+        "reference_instructions": 13,
+        "candidate_instructions": 13,
+        "opcode_similarity": 0.769,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW x",
+          "+LOAD_FAST x",
+          "-LOAD_FAST_BORROW x",
+          "+LOAD_FAST x",
+          "-LOAD_FAST_BORROW x",
+          "+LOAD_FAST x"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 7 tests passed.",
+          "tests_passed": 7,
+          "tests_total": 7,
+          "input_tokens": 3571,
+          "output_tokens": 323,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 0,
+          "thinking_tokens": 0,
+          "raw_response": "results/raw/poly/assembly/attempt-1-e6690823a7ea.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "3"
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "BINARY_OP",
+              "*"
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "BINARY_OP",
+              "*"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "2"
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "BINARY_OP",
+              "*"
+            ],
+            [
+              "BINARY_OP",
+              "+"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "BINARY_OP",
+              "+"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 13,
+            "candidate_instructions": 13,
+            "opcode_similarity": 0.769,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW x",
+              "+LOAD_FAST x",
+              "-LOAD_FAST_BORROW x",
+              "+LOAD_FAST x",
+              "-LOAD_FAST_BORROW x",
+              "+LOAD_FAST x"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "max_of_two",
       "path": "source",
       "passed": true,
@@ -141,6 +272,7 @@
       "attempts_used": 1,
       "input_tokens": 232,
       "output_tokens": 42,
+      "thinking_tokens": 0,
       "instruction_diff": {
         "reference_instructions": 9,
         "candidate_instructions": 9,
@@ -216,6 +348,109 @@
       ]
     },
     {
+      "task": "max_of_two",
+      "path": "assembly",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 3570,
+      "output_tokens": 259,
+      "thinking_tokens": 0,
+      "instruction_diff": {
+        "reference_instructions": 9,
+        "candidate_instructions": 10,
+        "opcode_similarity": 0.632,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW a, b",
+          "-COMPARE_OP bool(>)",
+          "+LOAD_FAST a",
+          "+LOAD_FAST b",
+          "+COMPARE_OP bool(>=)",
+          "-LOAD_FAST_BORROW a",
+          "+LOAD_FAST a",
+          "-LOAD_FAST_BORROW b",
+          "+LOAD_FAST b"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 7 tests passed.",
+          "tests_passed": 7,
+          "tests_total": 7,
+          "input_tokens": 3570,
+          "output_tokens": 259,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 0,
+          "thinking_tokens": 0,
+          "raw_response": "results/raw/max_of_two/assembly/attempt-1-98c166bd1664.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "a"
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(>=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "a"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 9,
+            "candidate_instructions": 10,
+            "opcode_similarity": 0.632,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW a, b",
+              "-COMPARE_OP bool(>)",
+              "+LOAD_FAST a",
+              "+LOAD_FAST b",
+              "+COMPARE_OP bool(>=)",
+              "-LOAD_FAST_BORROW a",
+              "+LOAD_FAST a",
+              "-LOAD_FAST_BORROW b",
+              "+LOAD_FAST b"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "sign",
       "path": "source",
       "passed": true,
@@ -225,6 +460,7 @@
       "attempts_used": 1,
       "input_tokens": 234,
       "output_tokens": 35,
+      "thinking_tokens": 0,
       "instruction_diff": {
         "reference_instructions": 17,
         "candidate_instructions": 9,
@@ -324,6 +560,127 @@
       ]
     },
     {
+      "task": "sign",
+      "path": "assembly",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 3572,
+      "output_tokens": 437,
+      "thinking_tokens": 0,
+      "instruction_diff": {
+        "reference_instructions": 17,
+        "candidate_instructions": 17,
+        "opcode_similarity": 0.882,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW x",
+          "+LOAD_FAST x",
+          "-LOAD_FAST_BORROW x",
+          "+LOAD_FAST x"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 7 tests passed.",
+          "tests_passed": 7,
+          "tests_total": 7,
+          "input_tokens": 3572,
+          "output_tokens": 437,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 0,
+          "thinking_tokens": 0,
+          "raw_response": "results/raw/sign/assembly/attempt-1-9075435e658e.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(<)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_CONST",
+              "-1"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(>)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 17,
+            "candidate_instructions": 17,
+            "opcode_similarity": 0.882,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW x",
+              "+LOAD_FAST x",
+              "-LOAD_FAST_BORROW x",
+              "+LOAD_FAST x"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "clamp",
       "path": "source",
       "passed": true,
@@ -333,6 +690,7 @@
       "attempts_used": 1,
       "input_tokens": 275,
       "output_tokens": 60,
+      "thinking_tokens": 0,
       "instruction_diff": {
         "reference_instructions": 15,
         "candidate_instructions": 15,
@@ -426,6 +784,143 @@
       ]
     },
     {
+      "task": "clamp",
+      "path": "assembly",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 3613,
+      "output_tokens": 434,
+      "thinking_tokens": 0,
+      "instruction_diff": {
+        "reference_instructions": 15,
+        "candidate_instructions": 17,
+        "opcode_similarity": 0.625,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, lo",
+          "+LOAD_FAST x",
+          "+LOAD_FAST lo",
+          "-LOAD_FAST_BORROW lo",
+          "+LOAD_FAST lo",
+          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, hi",
+          "+LOAD_FAST x",
+          "+LOAD_FAST hi",
+          "-LOAD_FAST_BORROW hi",
+          "+LOAD_FAST hi",
+          "-LOAD_FAST_BORROW x",
+          "+LOAD_FAST x"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 8 tests passed.",
+          "tests_passed": 8,
+          "tests_total": 8,
+          "input_tokens": 3613,
+          "output_tokens": 434,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 0,
+          "thinking_tokens": 0,
+          "raw_response": "results/raw/clamp/assembly/attempt-1-7c72d9fa201b.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "LOAD_FAST",
+              "lo"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(<)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "lo"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "LOAD_FAST",
+              "hi"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(>)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "hi"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "x"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 15,
+            "candidate_instructions": 17,
+            "opcode_similarity": 0.625,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, lo",
+              "+LOAD_FAST x",
+              "+LOAD_FAST lo",
+              "-LOAD_FAST_BORROW lo",
+              "+LOAD_FAST lo",
+              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, hi",
+              "+LOAD_FAST x",
+              "+LOAD_FAST hi",
+              "-LOAD_FAST_BORROW hi",
+              "+LOAD_FAST hi",
+              "-LOAD_FAST_BORROW x",
+              "+LOAD_FAST x"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "is_leap_year",
       "path": "source",
       "passed": true,
@@ -435,6 +930,7 @@
       "attempts_used": 1,
       "input_tokens": 286,
       "output_tokens": 67,
+      "thinking_tokens": 0,
       "instruction_diff": {
         "reference_instructions": 27,
         "candidate_instructions": 25,
@@ -646,6 +1142,199 @@
       ]
     },
     {
+      "task": "is_leap_year",
+      "path": "assembly",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 3624,
+      "output_tokens": 1032,
+      "thinking_tokens": 416,
+      "instruction_diff": {
+        "reference_instructions": 27,
+        "candidate_instructions": 25,
+        "opcode_similarity": 0.654,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW year",
+          "+LOAD_FAST year",
+          "-COMPARE_OP ==",
+          "-COPY 1",
+          "-TO_BOOL",
+          "+COMPARE_OP bool(!=)",
+          "-POP_TOP",
+          "-LOAD_FAST_BORROW year",
+          "+LOAD_CONST False",
+          "+RETURN_VALUE",
+          "+LOAD_FAST year",
+          "-COMPARE_OP !=",
+          "-COPY 1",
+          "-TO_BOOL",
+          "-POP_JUMP_IF_TRUE to L1",
+          "+COMPARE_OP bool(!=)",
+          "+POP_JUMP_IF_FALSE to L2",
+          "-POP_TOP",
+          "-LOAD_FAST_BORROW year",
+          "+LOAD_CONST True",
+          "+RETURN_VALUE",
+          "+LOAD_FAST year",
+          "-COMPARE_OP ==",
+          "+COMPARE_OP bool(==)"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 9 tests passed.",
+          "tests_passed": 9,
+          "tests_total": 9,
+          "input_tokens": 3624,
+          "output_tokens": 1032,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 416,
+          "raw_response": "results/raw/is_leap_year/assembly/attempt-1-4e102dba8727.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "4"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(!=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_CONST",
+              "False"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "100"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(!=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_CONST",
+              "True"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "year"
+            ],
+            [
+              "LOAD_CONST",
+              "400"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(==)"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 27,
+            "candidate_instructions": 25,
+            "opcode_similarity": 0.654,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW year",
+              "+LOAD_FAST year",
+              "-COMPARE_OP ==",
+              "-COPY 1",
+              "-TO_BOOL",
+              "+COMPARE_OP bool(!=)",
+              "-POP_TOP",
+              "-LOAD_FAST_BORROW year",
+              "+LOAD_CONST False",
+              "+RETURN_VALUE",
+              "+LOAD_FAST year",
+              "-COMPARE_OP !=",
+              "-COPY 1",
+              "-TO_BOOL",
+              "-POP_JUMP_IF_TRUE to L1",
+              "+COMPARE_OP bool(!=)",
+              "+POP_JUMP_IF_FALSE to L2",
+              "-POP_TOP",
+              "-LOAD_FAST_BORROW year",
+              "+LOAD_CONST True",
+              "+RETURN_VALUE",
+              "+LOAD_FAST year",
+              "-COMPARE_OP ==",
+              "+COMPARE_OP bool(==)"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "gcd",
       "path": "source",
       "passed": true,
@@ -655,6 +1344,7 @@
       "attempts_used": 1,
       "input_tokens": 307,
       "output_tokens": 47,
+      "thinking_tokens": 0,
       "instruction_diff": {
         "reference_instructions": 12,
         "candidate_instructions": 13,
@@ -748,6 +1438,141 @@
       ]
     },
     {
+      "task": "gcd",
+      "path": "assembly",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 3645,
+      "output_tokens": 620,
+      "thinking_tokens": 234,
+      "instruction_diff": {
+        "reference_instructions": 12,
+        "candidate_instructions": 15,
+        "opcode_similarity": 0.444,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW b",
+          "-TO_BOOL",
+          "+LOAD_FAST b",
+          "+LOAD_SMALL_INT 0",
+          "+COMPARE_OP bool(!=)",
+          "-LOAD_FAST_LOAD_FAST b, a",
+          "-LOAD_FAST_BORROW b",
+          "+LOAD_FAST b",
+          "+LOAD_FAST a",
+          "+LOAD_FAST b",
+          "-STORE_FAST_STORE_FAST b, a",
+          "+STORE_FAST b",
+          "+STORE_FAST a",
+          "-LOAD_FAST_BORROW a",
+          "+LOAD_FAST a"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 9 tests passed.",
+          "tests_passed": 9,
+          "tests_total": 9,
+          "input_tokens": 3645,
+          "output_tokens": 620,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 234,
+          "raw_response": "results/raw/gcd/assembly/attempt-1-11a4510a19a7.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(!=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "LOAD_FAST",
+              "a"
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "STORE_FAST",
+              "b"
+            ],
+            [
+              "STORE_FAST",
+              "a"
+            ],
+            [
+              "JUMP_BACKWARD",
+              "to L1"
+            ],
+            [
+              "LOAD_FAST",
+              "a"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 12,
+            "candidate_instructions": 15,
+            "opcode_similarity": 0.444,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW b",
+              "-TO_BOOL",
+              "+LOAD_FAST b",
+              "+LOAD_SMALL_INT 0",
+              "+COMPARE_OP bool(!=)",
+              "-LOAD_FAST_LOAD_FAST b, a",
+              "-LOAD_FAST_BORROW b",
+              "+LOAD_FAST b",
+              "+LOAD_FAST a",
+              "+LOAD_FAST b",
+              "-STORE_FAST_STORE_FAST b, a",
+              "+STORE_FAST b",
+              "+STORE_FAST a",
+              "-LOAD_FAST_BORROW a",
+              "+LOAD_FAST a"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "factorial",
       "path": "source",
       "passed": true,
@@ -757,6 +1582,7 @@
       "attempts_used": 1,
       "input_tokens": 243,
       "output_tokens": 50,
+      "thinking_tokens": 0,
       "instruction_diff": {
         "reference_instructions": 20,
         "candidate_instructions": 20,
@@ -870,6 +1696,153 @@
       ]
     },
     {
+      "task": "factorial",
+      "path": "assembly",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 3581,
+      "output_tokens": 499,
+      "thinking_tokens": 0,
+      "instruction_diff": {
+        "reference_instructions": 20,
+        "candidate_instructions": 21,
+        "opcode_similarity": 0.829,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW n",
+          "+LOAD_FAST n",
+          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW result, i",
+          "-BINARY_OP *=",
+          "+LOAD_FAST result",
+          "+LOAD_FAST i",
+          "+BINARY_OP *",
+          "-LOAD_FAST_BORROW result",
+          "+LOAD_FAST result"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 7 tests passed.",
+          "tests_passed": 7,
+          "tests_total": 7,
+          "input_tokens": 3581,
+          "output_tokens": 499,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 0,
+          "thinking_tokens": 0,
+          "raw_response": "results/raw/factorial/assembly/attempt-1-ea57721441fc.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "STORE_FAST",
+              "result"
+            ],
+            [
+              "LOAD_GLOBAL",
+              "range + NULL"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "2"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "BINARY_OP",
+              "+"
+            ],
+            [
+              "CALL",
+              "2"
+            ],
+            [
+              "GET_ITER",
+              ""
+            ],
+            [
+              "FOR_ITER",
+              "to L2"
+            ],
+            [
+              "STORE_FAST",
+              "i"
+            ],
+            [
+              "LOAD_FAST",
+              "result"
+            ],
+            [
+              "LOAD_FAST",
+              "i"
+            ],
+            [
+              "BINARY_OP",
+              "*"
+            ],
+            [
+              "STORE_FAST",
+              "result"
+            ],
+            [
+              "JUMP_BACKWARD",
+              "to L1"
+            ],
+            [
+              "END_FOR",
+              ""
+            ],
+            [
+              "POP_ITER",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "result"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 20,
+            "candidate_instructions": 21,
+            "opcode_similarity": 0.829,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW n",
+              "+LOAD_FAST n",
+              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW result, i",
+              "-BINARY_OP *=",
+              "+LOAD_FAST result",
+              "+LOAD_FAST i",
+              "+BINARY_OP *",
+              "-LOAD_FAST_BORROW result",
+              "+LOAD_FAST result"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "fibonacci",
       "path": "source",
       "passed": true,
@@ -879,6 +1852,7 @@
       "attempts_used": 1,
       "input_tokens": 273,
       "output_tokens": 59,
+      "thinking_tokens": 0,
       "instruction_diff": {
         "reference_instructions": 19,
         "candidate_instructions": 20,
@@ -1000,6 +1974,169 @@
       ]
     },
     {
+      "task": "fibonacci",
+      "path": "assembly",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 3611,
+      "output_tokens": 844,
+      "thinking_tokens": 325,
+      "instruction_diff": {
+        "reference_instructions": 19,
+        "candidate_instructions": 22,
+        "opcode_similarity": 0.634,
+        "identical": false,
+        "diff": [
+          "+STORE_FAST a",
+          "-STORE_FAST_STORE_FAST b, a",
+          "+STORE_FAST b",
+          "-LOAD_FAST_BORROW n",
+          "+LOAD_FAST n",
+          "-LOAD_FAST_LOAD_FAST b, a",
+          "-LOAD_FAST_BORROW b",
+          "+LOAD_FAST b",
+          "+LOAD_FAST a",
+          "+LOAD_FAST b",
+          "-STORE_FAST_STORE_FAST b, a",
+          "+STORE_FAST b",
+          "+STORE_FAST a",
+          "-LOAD_FAST_BORROW a",
+          "+LOAD_FAST a"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 8 tests passed.",
+          "tests_passed": 8,
+          "tests_total": 8,
+          "input_tokens": 3611,
+          "output_tokens": 844,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 325,
+          "raw_response": "results/raw/fibonacci/assembly/attempt-1-659d6540d4e8.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "STORE_FAST",
+              "a"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "STORE_FAST",
+              "b"
+            ],
+            [
+              "LOAD_GLOBAL",
+              "range + NULL"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "CALL",
+              "1"
+            ],
+            [
+              "GET_ITER",
+              ""
+            ],
+            [
+              "FOR_ITER",
+              "to L2"
+            ],
+            [
+              "STORE_FAST",
+              "_"
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "LOAD_FAST",
+              "a"
+            ],
+            [
+              "LOAD_FAST",
+              "b"
+            ],
+            [
+              "BINARY_OP",
+              "+"
+            ],
+            [
+              "STORE_FAST",
+              "b"
+            ],
+            [
+              "STORE_FAST",
+              "a"
+            ],
+            [
+              "JUMP_BACKWARD",
+              "to L1"
+            ],
+            [
+              "END_FOR",
+              ""
+            ],
+            [
+              "POP_ITER",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "a"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 19,
+            "candidate_instructions": 22,
+            "opcode_similarity": 0.634,
+            "identical": false,
+            "diff": [
+              "+STORE_FAST a",
+              "-STORE_FAST_STORE_FAST b, a",
+              "+STORE_FAST b",
+              "-LOAD_FAST_BORROW n",
+              "+LOAD_FAST n",
+              "-LOAD_FAST_LOAD_FAST b, a",
+              "-LOAD_FAST_BORROW b",
+              "+LOAD_FAST b",
+              "+LOAD_FAST a",
+              "+LOAD_FAST b",
+              "-STORE_FAST_STORE_FAST b, a",
+              "+STORE_FAST b",
+              "+STORE_FAST a",
+              "-LOAD_FAST_BORROW a",
+              "+LOAD_FAST a"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "collatz_steps",
       "path": "source",
       "passed": true,
@@ -1009,6 +2146,7 @@
       "attempts_used": 1,
       "input_tokens": 276,
       "output_tokens": 86,
+      "thinking_tokens": 0,
       "instruction_diff": {
         "reference_instructions": 33,
         "candidate_instructions": 33,
@@ -1174,6 +2312,211 @@
       ]
     },
     {
+      "task": "collatz_steps",
+      "path": "assembly",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 3614,
+      "output_tokens": 1249,
+      "thinking_tokens": 453,
+      "instruction_diff": {
+        "reference_instructions": 33,
+        "candidate_instructions": 31,
+        "opcode_similarity": 0.781,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW n",
+          "+LOAD_FAST n",
+          "-COMPARE_OP bool(!=)",
+          "+COMPARE_OP bool(>)",
+          "-NOT_TAKEN",
+          "-LOAD_FAST_BORROW n",
+          "+LOAD_FAST n",
+          "-NOT_TAKEN",
+          "-LOAD_FAST_BORROW n",
+          "+LOAD_FAST n",
+          "-LOAD_FAST_BORROW n",
+          "+LOAD_FAST n",
+          "-LOAD_FAST_BORROW steps",
+          "+LOAD_FAST steps",
+          "-BINARY_OP +=",
+          "+BINARY_OP +",
+          "-LOAD_FAST_BORROW steps",
+          "+LOAD_FAST steps"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 8 tests passed.",
+          "tests_passed": 8,
+          "tests_total": 8,
+          "input_tokens": 3614,
+          "output_tokens": 1249,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 453,
+          "raw_response": "results/raw/collatz_steps/assembly/attempt-1-07b87e2445a2.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "STORE_FAST",
+              "steps"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(>)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L4"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "2"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(==)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L2"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "2"
+            ],
+            [
+              "BINARY_OP",
+              "//"
+            ],
+            [
+              "STORE_FAST",
+              "n"
+            ],
+            [
+              "JUMP_FORWARD",
+              "to L3"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "3"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "BINARY_OP",
+              "*"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "BINARY_OP",
+              "+"
+            ],
+            [
+              "STORE_FAST",
+              "n"
+            ],
+            [
+              "LOAD_FAST",
+              "steps"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "BINARY_OP",
+              "+"
+            ],
+            [
+              "STORE_FAST",
+              "steps"
+            ],
+            [
+              "JUMP_BACKWARD",
+              "to L1"
+            ],
+            [
+              "LOAD_FAST",
+              "steps"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 33,
+            "candidate_instructions": 31,
+            "opcode_similarity": 0.781,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW n",
+              "+LOAD_FAST n",
+              "-COMPARE_OP bool(!=)",
+              "+COMPARE_OP bool(>)",
+              "-NOT_TAKEN",
+              "-LOAD_FAST_BORROW n",
+              "+LOAD_FAST n",
+              "-NOT_TAKEN",
+              "-LOAD_FAST_BORROW n",
+              "+LOAD_FAST n",
+              "-LOAD_FAST_BORROW n",
+              "+LOAD_FAST n",
+              "-LOAD_FAST_BORROW steps",
+              "+LOAD_FAST steps",
+              "-BINARY_OP +=",
+              "+BINARY_OP +",
+              "-LOAD_FAST_BORROW steps",
+              "+LOAD_FAST steps"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "task": "is_prime",
       "path": "source",
       "passed": true,
@@ -1183,6 +2526,7 @@
       "attempts_used": 1,
       "input_tokens": 266,
       "output_tokens": 74,
+      "thinking_tokens": 0,
       "instruction_diff": {
         "reference_instructions": 31,
         "candidate_instructions": 31,
@@ -1354,6 +2698,215 @@
               "+LOAD_FAST_BORROW_LOAD_FAST_BORROW n, i",
               "-LOAD_FAST_BORROW d",
               "+LOAD_FAST_BORROW i",
+              "-STORE_FAST d",
+              "+STORE_FAST i"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task": "is_prime",
+      "path": "assembly",
+      "passed": true,
+      "passed_first_attempt": true,
+      "passed_after_retries": false,
+      "failure_category": null,
+      "attempts_used": 1,
+      "input_tokens": 3604,
+      "output_tokens": 1309,
+      "thinking_tokens": 502,
+      "instruction_diff": {
+        "reference_instructions": 31,
+        "candidate_instructions": 33,
+        "opcode_similarity": 0.812,
+        "identical": false,
+        "diff": [
+          "-LOAD_FAST_BORROW n",
+          "+LOAD_FAST n",
+          "-STORE_FAST d",
+          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW d, d",
+          "+STORE_FAST i",
+          "+LOAD_FAST i",
+          "+LOAD_FAST i",
+          "-LOAD_FAST_BORROW n",
+          "+LOAD_FAST n",
+          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW n, d",
+          "+LOAD_FAST n",
+          "+LOAD_FAST i",
+          "-LOAD_FAST_BORROW d",
+          "+LOAD_FAST i",
+          "-STORE_FAST d",
+          "+STORE_FAST i"
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "pass",
+          "detail": "All 13 tests passed.",
+          "tests_passed": 13,
+          "tests_total": 13,
+          "input_tokens": 3604,
+          "output_tokens": 1309,
+          "stop_reason": "end_turn",
+          "thinking_blocks": 1,
+          "thinking_tokens": 502,
+          "raw_response": "results/raw/is_prime/assembly/attempt-1-c11c0b8cab86.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "2"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(<)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L1"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_CONST",
+              "False"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "2"
+            ],
+            [
+              "STORE_FAST",
+              "i"
+            ],
+            [
+              "LOAD_FAST",
+              "i"
+            ],
+            [
+              "LOAD_FAST",
+              "i"
+            ],
+            [
+              "BINARY_OP",
+              "*"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(<=)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L4"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "LOAD_FAST",
+              "i"
+            ],
+            [
+              "BINARY_OP",
+              "%"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "0"
+            ],
+            [
+              "COMPARE_OP",
+              "bool(==)"
+            ],
+            [
+              "POP_JUMP_IF_FALSE",
+              "to L3"
+            ],
+            [
+              "NOT_TAKEN",
+              ""
+            ],
+            [
+              "LOAD_CONST",
+              "False"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "i"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "BINARY_OP",
+              "+="
+            ],
+            [
+              "STORE_FAST",
+              "i"
+            ],
+            [
+              "JUMP_BACKWARD",
+              "to L2"
+            ],
+            [
+              "LOAD_CONST",
+              "True"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 31,
+            "candidate_instructions": 33,
+            "opcode_similarity": 0.812,
+            "identical": false,
+            "diff": [
+              "-LOAD_FAST_BORROW n",
+              "+LOAD_FAST n",
+              "-STORE_FAST d",
+              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW d, d",
+              "+STORE_FAST i",
+              "+LOAD_FAST i",
+              "+LOAD_FAST i",
+              "-LOAD_FAST_BORROW n",
+              "+LOAD_FAST n",
+              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW n, d",
+              "+LOAD_FAST n",
+              "+LOAD_FAST i",
+              "-LOAD_FAST_BORROW d",
+              "+LOAD_FAST i",
               "-STORE_FAST d",
               "+STORE_FAST i"
             ]

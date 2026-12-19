@@ -22,6 +22,7 @@ import types
 from collections.abc import Callable
 from typing import Any
 
+from sourceless.assembler import assemble
 from sourceless.listing import instruction_listing
 
 MAX_TEXT = 300  # longest repr or error message reported back
@@ -41,11 +42,26 @@ def build_source(payload: str, name: str, argcount: int) -> types.FunctionType:
     return function
 
 
-BUILDERS: dict[str, Callable[[Any, str, int], types.FunctionType]] = {"source": build_source}
+def build_assembly(payload: dict[str, Any], name: str, argcount: int) -> types.FunctionType:
+    """Path B: hand the symbolic instructions to the assembler."""
+    return as_function(assemble(payload, name=name, argcount=argcount), name)
+
+
+BUILDERS: dict[str, Callable[[Any, str, int], types.FunctionType]] = {
+    "source": build_source,
+    "assembly": build_assembly,
+}
 
 
 def new_globals() -> dict[str, Any]:
     return {"__builtins__": builtins.__dict__, "__name__": "candidate"}
+
+
+def as_function(code: types.CodeType, name: str) -> types.FunctionType:
+    """Wrap a bare code object in a function, bound to its own name like a function defined by source."""
+    namespace = new_globals()
+    namespace[name] = function = types.FunctionType(code, namespace, name)
+    return function
 
 
 def describe(error: BaseException) -> str:
