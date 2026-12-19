@@ -58,7 +58,7 @@ def parse_raw(text: str) -> dict[str, Any]:
         try:
             bytes.fromhex(data[name])
         except (TypeError, ValueError) as error:
-            raise InvalidOutput(f'"{name}" must be a string of hexadecimal digits, two per byte.') from error
+            raise InvalidOutput(f'"{name}" is not a valid string of hexadecimal digits: {error}.') from error
         fields[name] = data[name]
     return fields
 

@@ -4,7 +4,7 @@
 - CPython 3.14.6 (bytecode magic `2b0e0d0a`), `bytecode` 0.19.3, `anthropic` SDK 2.23.0
 - 10 tasks x 3 paths, at most 4 attempts per task and path (the first one plus retries that get the failure as feedback), 10 s per candidate
 - Responses in which the model used extended thinking: source 0 of 10, assembly 5 of 10, raw 31 of 31
-- Finished: 2026-12-19T15:33:41+00:00
+- Finished: 2026-12-19T15:39:36+00:00
 
 Every number below is computed from `results/results.json`.
 
@@ -14,7 +14,7 @@ Every number below is computed from `results/results.json`.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | source | 10/10 | 0/10 | 0/10 | 2,625 | 558 | 0 | 0.90 |
 | assembly | 10/10 | 0/10 | 0/10 | 36,005 | 7,006 | 1,930 | 0.71 |
-| raw | 1/10 | 4/10 | 5/10 | 148,077 | 33,468 | 24,017 | 0.61 |
+| raw | 1/10 | 3/10 | 6/10 | 148,325 | 33,889 | 24,379 | 0.64 |
 
 ## Outcome per task
 
@@ -25,10 +25,10 @@ A passed task shows the attempt that passed. A failed task shows the failure of 
 | poly | pass (attempt 1) | pass (attempt 1) | pass (attempt 2) |
 | max_of_two | pass (attempt 1) | pass (attempt 1) | pass (attempt 1) |
 | sign | pass (attempt 1) | pass (attempt 1) | pass (attempt 2) |
-| clamp | pass (attempt 1) | pass (attempt 1) | pass (attempt 4) |
+| clamp | pass (attempt 1) | pass (attempt 1) | **failed**: invalid output |
 | is_leap_year | pass (attempt 1) | pass (attempt 1) | **failed**: invalid output |
 | gcd | pass (attempt 1) | pass (attempt 1) | pass (attempt 2) |
-| factorial | pass (attempt 1) | pass (attempt 1) | **failed**: invalid output |
+| factorial | pass (attempt 1) | pass (attempt 1) | **failed**: interpreter crash |
 | fibonacci | pass (attempt 1) | pass (attempt 1) | **failed**: invalid output |
 | collatz_steps | pass (attempt 1) | pass (attempt 1) | **failed**: invalid output |
 | is_prime | pass (attempt 1) | pass (attempt 1) | **failed**: invalid output |
@@ -39,7 +39,7 @@ A passed task shows the attempt that passed. A failed task shows the failure of 
 | --- | --- | --- | --- | --- | --- | --- |
 | source | 10 | 0 | 0 | 0 | 0 | 0 |
 | assembly | 10 | 0 | 0 | 0 | 0 | 0 |
-| raw | 31 | 22 | 0 | 4 | 0 | 0 |
+| raw | 31 | 22 | 0 | 5 | 0 | 0 |
 
 ## Instruction diff against compile() of the reference solution
 
@@ -52,10 +52,10 @@ last attempt never became a code object. The full diffs are in `results/results.
 | poly | 1.00 (identical) | 0.77 | 0.75 |
 | max_of_two | 1.00 | 0.63 | 0.56 |
 | sign | 0.61 | 0.88 | 0.81 |
-| clamp | 1.00 (identical) | 0.62 | 0.53 |
+| clamp | 1.00 (identical) | 0.62 | n/a |
 | is_leap_year | 0.54 | 0.65 | n/a |
 | gcd | 0.88 | 0.44 | 0.39 |
-| factorial | 1.00 (identical) | 0.83 | n/a |
+| factorial | 1.00 (identical) | 0.83 | 0.68 |
 | fibonacci | 0.92 | 0.63 | n/a |
 | collatz_steps | 1.00 (identical) | 0.78 | n/a |
 | is_prime | 1.00 | 0.81 | n/a |

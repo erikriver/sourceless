@@ -16,7 +16,7 @@
     "timeout_seconds": 10.0,
     "max_tokens": 16000,
     "thinking": "model default (the parameter is not sent)",
-    "finished_at": "2026-12-19T15:33:41+00:00"
+    "finished_at": "2026-12-19T15:39:36+00:00"
   },
   "summary": {
     "source": {
@@ -60,18 +60,18 @@
     "raw": {
       "tasks": 10,
       "passed_first_attempt": 1,
-      "passed_after_retries": 4,
-      "failed": 5,
-      "input_tokens": 148077,
-      "output_tokens": 33468,
-      "thinking_tokens": 24017,
-      "mean_opcode_similarity": 0.607,
+      "passed_after_retries": 3,
+      "failed": 6,
+      "input_tokens": 148325,
+      "output_tokens": 33889,
+      "thinking_tokens": 24379,
+      "mean_opcode_similarity": 0.637,
       "attempts": 31,
       "attempts_with_thinking": 31,
       "failed_attempts": {
         "invalid_output": 22,
         "assembler_error": 0,
-        "interpreter_crash": 4,
+        "interpreter_crash": 5,
         "wrong_result": 0,
         "timeout": 0
       }
@@ -929,9 +929,9 @@
       "passed_after_retries": true,
       "failure_category": null,
       "attempts_used": 2,
-      "input_tokens": 9177,
-      "output_tokens": 1853,
-      "thinking_tokens": 1025,
+      "input_tokens": 9197,
+      "output_tokens": 1846,
+      "thinking_tokens": 1018,
       "instruction_diff": {
         "reference_instructions": 17,
         "candidate_instructions": 15,
@@ -950,7 +950,7 @@
         {
           "attempt": 1,
           "outcome": "invalid_output",
-          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "detail": "\"co_code\" is not a valid string of hexadecimal digits: non-hexadecimal number found in fromhex() arg at position 60.",
           "tests_passed": 0,
           "tests_total": 7,
           "input_tokens": 4281,
@@ -968,12 +968,12 @@
           "detail": "All 7 tests passed.",
           "tests_passed": 7,
           "tests_total": 7,
-          "input_tokens": 4896,
-          "output_tokens": 811,
+          "input_tokens": 4916,
+          "output_tokens": 804,
           "stop_reason": "end_turn",
           "thinking_blocks": 1,
-          "thinking_tokens": 545,
-          "raw_response": "results/raw/sign/raw/attempt-2-28645200f291.json",
+          "thinking_tokens": 538,
+          "raw_response": "results/raw/sign/raw/attempt-2-7633ea2ceea1.json",
           "instructions": [
             [
               "RESUME",
@@ -1296,36 +1296,15 @@
     {
       "task": "clamp",
       "path": "raw",
-      "passed": true,
+      "passed": false,
       "passed_first_attempt": false,
-      "passed_after_retries": true,
-      "failure_category": null,
+      "passed_after_retries": false,
+      "failure_category": "invalid_output",
       "attempts_used": 4,
-      "input_tokens": 19239,
-      "output_tokens": 2949,
-      "thinking_tokens": 1938,
-      "instruction_diff": {
-        "reference_instructions": 15,
-        "candidate_instructions": 15,
-        "opcode_similarity": 0.533,
-        "identical": false,
-        "diff": [
-          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, lo",
-          "+LOAD_FAST x",
-          "+LOAD_FAST lo",
-          "-NOT_TAKEN",
-          "-LOAD_FAST_BORROW lo",
-          "+LOAD_FAST lo",
-          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, hi",
-          "+LOAD_FAST x",
-          "+LOAD_FAST hi",
-          "-NOT_TAKEN",
-          "-LOAD_FAST_BORROW hi",
-          "+LOAD_FAST hi",
-          "-LOAD_FAST_BORROW x",
-          "+LOAD_FAST x"
-        ]
-      },
+      "input_tokens": 19259,
+      "output_tokens": 2712,
+      "thinking_tokens": 1700,
+      "instruction_diff": null,
       "attempts": [
         {
           "attempt": 1,
@@ -1360,7 +1339,7 @@
         {
           "attempt": 3,
           "outcome": "invalid_output",
-          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "detail": "\"co_code\" is not a valid string of hexadecimal digits: fromhex() arg must contain an even number of hexadecimal digits.",
           "tests_passed": 0,
           "tests_total": 8,
           "input_tokens": 4988,
@@ -1374,100 +1353,18 @@
         },
         {
           "attempt": 4,
-          "outcome": "pass",
-          "detail": "All 8 tests passed.",
-          "tests_passed": 8,
+          "outcome": "invalid_output",
+          "detail": "The reply is not valid JSON: Invalid control character at: line 1 column 88 (char 87)",
+          "tests_passed": 0,
           "tests_total": 8,
-          "input_tokens": 5274,
-          "output_tokens": 884,
+          "input_tokens": 5294,
+          "output_tokens": 647,
           "stop_reason": "end_turn",
           "thinking_blocks": 1,
-          "thinking_tokens": 650,
-          "raw_response": "results/raw/clamp/raw/attempt-4-711c6fdca252.json",
-          "instructions": [
-            [
-              "RESUME",
-              "0"
-            ],
-            [
-              "LOAD_FAST",
-              "x"
-            ],
-            [
-              "LOAD_FAST",
-              "lo"
-            ],
-            [
-              "COMPARE_OP",
-              "bool(<)"
-            ],
-            [
-              "POP_JUMP_IF_FALSE",
-              "to L1"
-            ],
-            [
-              "LOAD_FAST",
-              "lo"
-            ],
-            [
-              "RETURN_VALUE",
-              ""
-            ],
-            [
-              "LOAD_FAST",
-              "x"
-            ],
-            [
-              "LOAD_FAST",
-              "hi"
-            ],
-            [
-              "COMPARE_OP",
-              "bool(>)"
-            ],
-            [
-              "POP_JUMP_IF_FALSE",
-              "to L2"
-            ],
-            [
-              "LOAD_FAST",
-              "hi"
-            ],
-            [
-              "RETURN_VALUE",
-              ""
-            ],
-            [
-              "LOAD_FAST",
-              "x"
-            ],
-            [
-              "RETURN_VALUE",
-              ""
-            ]
-          ],
-          "instruction_diff": {
-            "reference_instructions": 15,
-            "candidate_instructions": 15,
-            "opcode_similarity": 0.533,
-            "identical": false,
-            "diff": [
-              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, lo",
-              "+LOAD_FAST x",
-              "+LOAD_FAST lo",
-              "-NOT_TAKEN",
-              "-LOAD_FAST_BORROW lo",
-              "+LOAD_FAST lo",
-              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW x, hi",
-              "+LOAD_FAST x",
-              "+LOAD_FAST hi",
-              "-NOT_TAKEN",
-              "-LOAD_FAST_BORROW hi",
-              "+LOAD_FAST hi",
-              "-LOAD_FAST_BORROW x",
-              "+LOAD_FAST x"
-            ]
-          }
+          "thinking_tokens": 412,
+          "raw_response": "results/raw/clamp/raw/attempt-4-8ac65a4bda24.json",
+          "instructions": null,
+          "instruction_diff": null
         }
       ]
     },
@@ -3026,17 +2923,43 @@
       "passed": false,
       "passed_first_attempt": false,
       "passed_after_retries": false,
-      "failure_category": "invalid_output",
+      "failure_category": "interpreter_crash",
       "attempts_used": 4,
-      "input_tokens": 19327,
-      "output_tokens": 4049,
-      "thinking_tokens": 2839,
-      "instruction_diff": null,
+      "input_tokens": 19427,
+      "output_tokens": 4420,
+      "thinking_tokens": 3147,
+      "instruction_diff": {
+        "reference_instructions": 20,
+        "candidate_instructions": 27,
+        "opcode_similarity": 0.681,
+        "identical": false,
+        "diff": [
+          "-LOAD_SMALL_INT 2",
+          "-LOAD_FAST_BORROW n",
+          "+CACHE",
+          "+CACHE",
+          "+LOAD_SMALL_INT 1",
+          "+LOAD_FAST n",
+          "-CALL 2",
+          "+CACHE",
+          "+BUILD_TEMPLATE",
+          "+CACHE",
+          "+CACHE",
+          "+CACHE",
+          "-LOAD_FAST_BORROW_LOAD_FAST_BORROW result, i",
+          "-BINARY_OP *=",
+          "+LOAD_FAST result",
+          "+LOAD_FAST i",
+          "+BINARY_OP *",
+          "-LOAD_FAST_BORROW result",
+          "+LOAD_FAST result"
+        ]
+      },
       "attempts": [
         {
           "attempt": 1,
           "outcome": "invalid_output",
-          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "detail": "\"co_code\" is not a valid string of hexadecimal digits: fromhex() arg must contain an even number of hexadecimal digits.",
           "tests_passed": 0,
           "tests_total": 7,
           "input_tokens": 4290,
@@ -3051,47 +2974,182 @@
         {
           "attempt": 2,
           "outcome": "invalid_output",
-          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "detail": "ValueError: code: co_code is malformed",
           "tests_passed": 0,
           "tests_total": 7,
-          "input_tokens": 4656,
-          "output_tokens": 1022,
+          "input_tokens": 4676,
+          "output_tokens": 1108,
           "stop_reason": "end_turn",
           "thinking_blocks": 1,
-          "thinking_tokens": 707,
-          "raw_response": "results/raw/factorial/raw/attempt-2-7b0fde5f818a.json",
+          "thinking_tokens": 791,
+          "raw_response": "results/raw/factorial/raw/attempt-2-1cf5f59e67b3.json",
           "instructions": null,
           "instruction_diff": null
         },
         {
           "attempt": 3,
           "outcome": "invalid_output",
-          "detail": "ValueError: code: co_code is malformed",
+          "detail": "The reply is not valid JSON: Expecting ',' delimiter: line 2 column 183 (char 184)",
           "tests_passed": 0,
           "tests_total": 7,
-          "input_tokens": 5024,
-          "output_tokens": 1019,
+          "input_tokens": 5036,
+          "output_tokens": 1100,
           "stop_reason": "end_turn",
           "thinking_blocks": 1,
-          "thinking_tokens": 729,
-          "raw_response": "results/raw/factorial/raw/attempt-3-4c36bf61ab9d.json",
+          "thinking_tokens": 776,
+          "raw_response": "results/raw/factorial/raw/attempt-3-2708d44cd243.json",
           "instructions": null,
           "instruction_diff": null
         },
         {
           "attempt": 4,
-          "outcome": "invalid_output",
-          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "outcome": "interpreter_crash",
+          "detail": "The Python interpreter died (SIGABRT) while running factorial(0). stderr: Fatal Python error: _PyEval_EvalFrameDefault: Executing a cache.",
           "tests_passed": 0,
           "tests_total": 7,
-          "input_tokens": 5357,
-          "output_tokens": 1067,
+          "input_tokens": 5425,
+          "output_tokens": 1271,
           "stop_reason": "end_turn",
           "thinking_blocks": 1,
-          "thinking_tokens": 775,
-          "raw_response": "results/raw/factorial/raw/attempt-4-cccf0793d5f0.json",
-          "instructions": null,
-          "instruction_diff": null
+          "thinking_tokens": 952,
+          "raw_response": "results/raw/factorial/raw/attempt-4-c902360fafd8.json",
+          "instructions": [
+            [
+              "RESUME",
+              "0"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "STORE_FAST",
+              "result"
+            ],
+            [
+              "LOAD_GLOBAL",
+              "range + NULL"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "LOAD_FAST",
+              "n"
+            ],
+            [
+              "LOAD_SMALL_INT",
+              "1"
+            ],
+            [
+              "BINARY_OP",
+              "+"
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "BUILD_TEMPLATE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "CACHE",
+              ""
+            ],
+            [
+              "GET_ITER",
+              ""
+            ],
+            [
+              "FOR_ITER",
+              "to L2"
+            ],
+            [
+              "STORE_FAST",
+              "i"
+            ],
+            [
+              "LOAD_FAST",
+              "result"
+            ],
+            [
+              "LOAD_FAST",
+              "i"
+            ],
+            [
+              "BINARY_OP",
+              "*"
+            ],
+            [
+              "STORE_FAST",
+              "result"
+            ],
+            [
+              "JUMP_BACKWARD",
+              "to L1"
+            ],
+            [
+              "END_FOR",
+              ""
+            ],
+            [
+              "POP_ITER",
+              ""
+            ],
+            [
+              "LOAD_FAST",
+              "result"
+            ],
+            [
+              "RETURN_VALUE",
+              ""
+            ]
+          ],
+          "instruction_diff": {
+            "reference_instructions": 20,
+            "candidate_instructions": 27,
+            "opcode_similarity": 0.681,
+            "identical": false,
+            "diff": [
+              "-LOAD_SMALL_INT 2",
+              "-LOAD_FAST_BORROW n",
+              "+CACHE",
+              "+CACHE",
+              "+LOAD_SMALL_INT 1",
+              "+LOAD_FAST n",
+              "-CALL 2",
+              "+CACHE",
+              "+BUILD_TEMPLATE",
+              "+CACHE",
+              "+CACHE",
+              "+CACHE",
+              "-LOAD_FAST_BORROW_LOAD_FAST_BORROW result, i",
+              "-BINARY_OP *=",
+              "+LOAD_FAST result",
+              "+LOAD_FAST i",
+              "+BINARY_OP *",
+              "-LOAD_FAST_BORROW result",
+              "+LOAD_FAST result"
+            ]
+          }
         }
       ]
     },
@@ -3397,15 +3455,15 @@
       "passed_after_retries": false,
       "failure_category": "invalid_output",
       "attempts_used": 4,
-      "input_tokens": 19463,
-      "output_tokens": 4343,
-      "thinking_tokens": 3098,
+      "input_tokens": 19571,
+      "output_tokens": 4637,
+      "thinking_tokens": 3397,
       "instruction_diff": null,
       "attempts": [
         {
           "attempt": 1,
           "outcome": "invalid_output",
-          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "detail": "\"co_code\" is not a valid string of hexadecimal digits: fromhex() arg must contain an even number of hexadecimal digits.",
           "tests_passed": 0,
           "tests_total": 8,
           "input_tokens": 4320,
@@ -3420,45 +3478,45 @@
         {
           "attempt": 2,
           "outcome": "invalid_output",
-          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "detail": "\"co_code\" is not a valid string of hexadecimal digits: fromhex() arg must contain an even number of hexadecimal digits.",
           "tests_passed": 0,
           "tests_total": 8,
-          "input_tokens": 4681,
-          "output_tokens": 1038,
+          "input_tokens": 4701,
+          "output_tokens": 1040,
           "stop_reason": "end_turn",
           "thinking_blocks": 1,
-          "thinking_tokens": 727,
-          "raw_response": "results/raw/fibonacci/raw/attempt-2-9900ef73439a.json",
+          "thinking_tokens": 731,
+          "raw_response": "results/raw/fibonacci/raw/attempt-2-381ab9e00009.json",
           "instructions": null,
           "instruction_diff": null
         },
         {
           "attempt": 3,
           "outcome": "invalid_output",
-          "detail": "The reply is not valid JSON: Invalid control character at: line 2 column 139 (char 140)",
+          "detail": "\"co_code\" is not a valid string of hexadecimal digits: non-hexadecimal number found in fromhex() arg at position 88.",
           "tests_passed": 0,
           "tests_total": 8,
-          "input_tokens": 5045,
-          "output_tokens": 1118,
+          "input_tokens": 5083,
+          "output_tokens": 1033,
           "stop_reason": "end_turn",
           "thinking_blocks": 1,
-          "thinking_tokens": 805,
-          "raw_response": "results/raw/fibonacci/raw/attempt-3-d7b6e50468b0.json",
+          "thinking_tokens": 722,
+          "raw_response": "results/raw/fibonacci/raw/attempt-3-5038d7a3ec09.json",
           "instructions": null,
           "instruction_diff": null
         },
         {
           "attempt": 4,
           "outcome": "invalid_output",
-          "detail": "\"co_code\" must be a string of hexadecimal digits, two per byte.",
+          "detail": "\"co_code\" is not a valid string of hexadecimal digits: fromhex() arg must contain an even number of hexadecimal digits.",
           "tests_passed": 0,
           "tests_total": 8,
-          "input_tokens": 5417,
-          "output_tokens": 1093,
+          "input_tokens": 5467,
+          "output_tokens": 1470,
           "stop_reason": "end_turn",
           "thinking_blocks": 1,
-          "thinking_tokens": 782,
-          "raw_response": "results/raw/fibonacci/raw/attempt-4-9b408c7f39f9.json",
+          "thinking_tokens": 1160,
+          "raw_response": "results/raw/fibonacci/raw/attempt-4-7ace7dd34538.json",
           "instructions": null,
           "instruction_diff": null
         }

@@ -162,3 +162,10 @@ def test_unknown_raw_keys_are_dropped() -> None:
 def test_malformed_raw_reply_is_invalid_output(reply: str, message: str) -> None:
     with pytest.raises(InvalidOutput, match=message):
         parse("raw", reply)
+
+
+def test_rejected_hex_string_comes_with_the_reason_python_gives() -> None:
+    with pytest.raises(InvalidOutput, match='"co_code" .* even number of hexadecimal digits'):
+        parse("raw", as_reply({**RAW, "co_code": "800"}))
+    with pytest.raises(InvalidOutput, match='"co_linetable" .* non-hexadecimal number found'):
+        parse("raw", as_reply({**RAW, "co_linetable": "8000 5 600"}))
