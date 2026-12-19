@@ -1,0 +1,18 @@
+name = "poly"
+signature = "def poly(x: int) -> int"
+spec = """
+Given an integer x, return the value of the polynomial three times x squared, plus two times x, plus one.
+"""
+reference = '''
+def poly(x: int) -> int:
+    return 3 * x * x + 2 * x + 1
+'''
+tests = [
+    { args = [0], expected = 1 },
+    { args = [1], expected = 6 },
+    { args = [2], expected = 17 },
+    { args = [-1], expected = 2 },
+    { args = [-3], expected = 22 },
+    { args = [10], expected = 321 },
+    { args = [100], expected = 30201 },
+]

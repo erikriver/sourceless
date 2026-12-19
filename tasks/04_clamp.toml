@@ -1,0 +1,24 @@
+name = "clamp"
+signature = "def clamp(x: int, lo: int, hi: int) -> int"
+spec = """
+Limit the integer x to the closed interval from lo to hi: return lo if x is below lo, hi if x is above hi,
+and x itself otherwise. You may assume that lo is not greater than hi.
+"""
+reference = '''
+def clamp(x: int, lo: int, hi: int) -> int:
+    if x < lo:
+        return lo
+    if x > hi:
+        return hi
+    return x
+'''
+tests = [
+    { args = [5, 0, 10], expected = 5 },
+    { args = [-3, 0, 10], expected = 0 },
+    { args = [15, 0, 10], expected = 10 },
+    { args = [0, 0, 10], expected = 0 },
+    { args = [10, 0, 10], expected = 10 },
+    { args = [7, 7, 7], expected = 7 },
+    { args = [-20, -10, -5], expected = -10 },
+    { args = [-1, -10, -5], expected = -5 },
+]

@@ -1,0 +1,48 @@
+{
+  "request": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 16000,
+    "system": "You are the subject of an experiment that measures whether a language model can produce a working CPython 3.14.6 function in a prescribed output format. Follow the requested format exactly.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement this function for CPython 3.14.6.\n\nSignature: def factorial(n: int) -> int\nTask: Return the factorial of the non-negative integer n: the product of all integers from 1 to n. The factorial of 0 is 1.\n\nThe function must be pure and use only arithmetic, comparisons, conditionals and loops: no imports, exceptions, closures, generators, classes or recursion. The only built-in function it may call is range.\n\nOutput format: a JSON object that describes the bytecode of the function, for an assembler.\nDo not write Python source code: produce the bytecode directly.\n\n{\"varnames\": [...], \"consts\": [...], \"names\": [...], \"instructions\": [...]}\n\n- \"varnames\": the names of the local variables. The parameters of the function come first, in order.\n- \"consts\": the constants that LOAD_CONST refers to: numbers, strings, true, false or null.\n- \"names\": the names of the globals and built-ins that LOAD_GLOBAL refers to.\n- \"instructions\": the instructions in order. Each one is an object {\"op\": ..., \"arg\": ..., \"label\": ...}:\n  - \"op\" is the name of the instruction.\n  - \"arg\" is its integer argument, exactly as CPython defines it, for example an index into varnames, consts\n    or names. Leave it out for an instruction without argument. For a jump instruction, \"arg\" is instead the\n    label of the instruction to jump to.\n  - \"label\" is optional: a name of your choice for this instruction, so that jumps can refer to it.\n\nThe assembler computes the jump distances, inserts the inline CACHE entries and computes the stack size. Do not\nwrite CACHE or EXTENDED_ARG instructions.\n\nReply with exactly one fenced code block that contains the JSON object, and nothing else.\n\nCPython 3.14.6 bytecode reference, generated from the dis and opcode modules of the interpreter that\nwill run your answer. Bytecode changes between Python versions: rely on this reference, not on what you\nremember of other versions.\n\nSTACK[-1] is the top of the stack.\n- RESUME 0 is the first instruction of every function.\n- LOAD_FAST i pushes local variable i. STORE_FAST i pops STACK[-1] into local variable i. Locals are numbered\n  by their position in varnames, and the parameters come first. LOAD_FAST_BORROW i is LOAD_FAST with a\n  borrowed reference; the compiler uses it where it can prove that this is safe. LOAD_FAST is always correct.\n- LOAD_SMALL_INT i pushes the integer i, which must be between 0 and 255. LOAD_CONST i pushes consts[i]; use\n  it for every other constant, including negative numbers, True, False and None.\n- BINARY_OP op pops the right operand, then the left operand, and pushes the result of the operation. The\n  values of op are listed below.\n- UNARY_NEGATIVE replaces STACK[-1] by its negation. UNARY_NOT replaces STACK[-1], which must be exactly True\n  or False, by the other one.\n- COMPARE_OP n pops the right operand, then the left operand, and pushes the result of the comparison. Take n\n  from the table below without changing it: besides the operator it contains a bit that coerces the result to\n  a bool and a mask that specialized versions of the instruction rely on.\n- TO_BOOL replaces STACK[-1] by bool(STACK[-1]).\n- POP_JUMP_IF_FALSE and POP_JUMP_IF_TRUE pop STACK[-1] and jump if it is False, respectively True. The value\n  they pop must be exactly True or False, so it has to come from a COMPARE_OP or a TO_BOOL. They can only\n  jump forward.\n- JUMP_FORWARD jumps forward unconditionally. JUMP_BACKWARD jumps backward unconditionally; it is how a loop\n  returns to its beginning.\n- NOT_TAKEN does nothing. The compiler puts one right after each conditional jump for monitoring tools. It is\n  optional.\n- POP_TOP removes STACK[-1]. COPY i pushes a copy of STACK[-i]. SWAP i swaps STACK[-1] with STACK[-i].\n- RETURN_VALUE returns STACK[-1] to the caller. Every path through the function must end with one.\n- To call a built-in such as range: LOAD_GLOBAL n pushes the global or built-in called names[n >> 1] and, if\n  the lowest bit of n is set, a NULL after it, which CALL requires. With names = [\"range\"], LOAD_GLOBAL 1\n  pushes range and NULL. Then push the arguments. CALL argc, where argc is the number of arguments, pops the\n  arguments, the NULL and the callable, and pushes the result of the call.\n- A for loop: GET_ITER replaces STACK[-1] by an iterator over it. FOR_ITER expects that iterator in STACK[-1].\n  It pushes the next value of the iterator or, when the iterator is exhausted, jumps forward. The target of\n  that jump must be an END_FOR instruction immediately followed by a POP_ITER: on exhaustion the interpreter\n  skips that END_FOR and continues at the POP_ITER, which removes the iterator. The loop body ends with a\n  JUMP_BACKWARD to the FOR_ITER.\n\nInstructions (\"arg\" marks the ones that take an argument):\nBINARY_OP arg\nBINARY_SLICE\nBUILD_INTERPOLATION arg\nBUILD_LIST arg\nBUILD_MAP arg\nBUILD_SET arg\nBUILD_SLICE arg\nBUILD_STRING arg\nBUILD_TEMPLATE\nBUILD_TUPLE arg\nCALL arg\nCALL_FUNCTION_EX\nCALL_INTRINSIC_1 arg\nCALL_INTRINSIC_2 arg\nCALL_KW arg\nCHECK_EG_MATCH\nCHECK_EXC_MATCH\nCLEANUP_THROW\nCOMPARE_OP arg\nCONTAINS_OP arg\nCONVERT_VALUE arg\nCOPY arg\nCOPY_FREE_VARS arg\nDELETE_ATTR arg\nDELETE_DEREF arg\nDELETE_FAST arg\nDELETE_GLOBAL arg\nDELETE_NAME arg\nDELETE_SUBSCR\nDICT_MERGE arg\nDICT_UPDATE arg\nEND_ASYNC_FOR arg\nEND_FOR\nEND_SEND\nENTER_EXECUTOR arg\nEXIT_INIT_CHECK\nFORMAT_SIMPLE\nFORMAT_WITH_SPEC\nFOR_ITER arg\nGET_AITER\nGET_ANEXT\nGET_AWAITABLE arg\nGET_ITER\nGET_LEN\nGET_YIELD_FROM_ITER\nIMPORT_FROM arg\nIMPORT_NAME arg\nINTERPRETER_EXIT\nIS_OP arg\nJUMP_BACKWARD arg\nJUMP_BACKWARD_NO_INTERRUPT arg\nJUMP_FORWARD arg\nLIST_APPEND arg\nLIST_EXTEND arg\nLOAD_ATTR arg\nLOAD_BUILD_CLASS\nLOAD_COMMON_CONSTANT arg\nLOAD_CONST arg\nLOAD_DEREF arg\nLOAD_FAST arg\nLOAD_FAST_AND_CLEAR arg\nLOAD_FAST_BORROW arg\nLOAD_FAST_BORROW_LOAD_FAST_BORROW arg\nLOAD_FAST_CHECK arg\nLOAD_FAST_LOAD_FAST arg\nLOAD_FROM_DICT_OR_DEREF arg\nLOAD_FROM_DICT_OR_GLOBALS arg\nLOAD_GLOBAL arg\nLOAD_LOCALS\nLOAD_NAME arg\nLOAD_SMALL_INT arg\nLOAD_SPECIAL arg\nLOAD_SUPER_ATTR arg\nMAKE_CELL arg\nMAKE_FUNCTION\nMAP_ADD arg\nMATCH_CLASS arg\nMATCH_KEYS\nMATCH_MAPPING\nMATCH_SEQUENCE\nNOP\nNOT_TAKEN\nPOP_EXCEPT\nPOP_ITER\nPOP_JUMP_IF_FALSE arg\nPOP_JUMP_IF_NONE arg\nPOP_JUMP_IF_NOT_NONE arg\nPOP_JUMP_IF_TRUE arg\nPOP_TOP\nPUSH_EXC_INFO\nPUSH_NULL\nRAISE_VARARGS arg\nRERAISE arg\nRESERVED\nRESUME arg\nRETURN_GENERATOR\nRETURN_VALUE\nSEND arg\nSETUP_ANNOTATIONS\nSET_ADD arg\nSET_FUNCTION_ATTRIBUTE arg\nSET_UPDATE arg\nSTORE_ATTR arg\nSTORE_DEREF arg\nSTORE_FAST arg\nSTORE_FAST_LOAD_FAST arg\nSTORE_FAST_STORE_FAST arg\nSTORE_GLOBAL arg\nSTORE_NAME arg\nSTORE_SLICE\nSTORE_SUBSCR\nSWAP arg\nTO_BOOL\nUNARY_INVERT\nUNARY_NEGATIVE\nUNARY_NOT\nUNPACK_EX arg\nUNPACK_SEQUENCE arg\nWITH_EXCEPT_START\nYIELD_VALUE arg\n\nBINARY_OP arguments (argument, operation):\n0 +\n1 &\n2 //\n3 <<\n4 @\n5 *\n6 %\n7 |\n8 **\n9 >>\n10 -\n11 /\n12 ^\n13 +=\n14 &=\n15 //=\n16 <<=\n17 @=\n18 *=\n19 %=\n20 |=\n21 **=\n22 >>=\n23 -=\n24 /=\n25 ^=\n26 []\n\nCOMPARE_OP arguments (operator, argument for the plain result, argument that also coerces it to bool):\n< 2 18\n<= 42 58\n== 72 88\n!= 103 119\n> 132 148\n>= 172 188"
+      }
+    ]
+  },
+  "response": {
+    "id": "msg_011CiBKLWCceKFVgR5fQ7FdP",
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "```json\n{\"varnames\": [\"n\", \"result\", \"i\"], \"consts\": [null], \"names\": [\"range\"], \"instructions\": [\n{\"op\": \"RESUME\", \"arg\": 0},\n{\"op\": \"LOAD_SMALL_INT\", \"arg\": 1},\n{\"op\": \"STORE_FAST\", \"arg\": 1},\n{\"op\": \"LOAD_GLOBAL\", \"arg\": 1},\n{\"op\": \"LOAD_SMALL_INT\", \"arg\": 2},\n{\"op\": \"LOAD_FAST\", \"arg\": 0},\n{\"op\": \"LOAD_SMALL_INT\", \"arg\": 1},\n{\"op\": \"BINARY_OP\", \"arg\": 0},\n{\"op\": \"CALL\", \"arg\": 2},\n{\"op\": \"GET_ITER\"},\n{\"op\": \"FOR_ITER\", \"arg\": \"end\", \"label\": \"loop\"},\n{\"op\": \"STORE_FAST\", \"arg\": 2},\n{\"op\": \"LOAD_FAST\", \"arg\": 1},\n{\"op\": \"LOAD_FAST\", \"arg\": 2},\n{\"op\": \"BINARY_OP\", \"arg\": 5},\n{\"op\": \"STORE_FAST\", \"arg\": 1},\n{\"op\": \"JUMP_BACKWARD\", \"arg\": \"loop\"},\n{\"op\": \"END_FOR\", \"label\": \"end\"},\n{\"op\": \"POP_ITER\"},\n{\"op\": \"LOAD_FAST\", \"arg\": 1},\n{\"op\": \"RETURN_VALUE\"}\n]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3581,
+      "output_tokens": 499,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

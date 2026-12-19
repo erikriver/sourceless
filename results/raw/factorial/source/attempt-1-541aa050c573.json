@@ -1,0 +1,48 @@
+{
+  "request": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 16000,
+    "system": "You are the subject of an experiment that measures whether a language model can produce a working CPython 3.14.6 function in a prescribed output format. Follow the requested format exactly.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Implement this function for CPython 3.14.6.\n\nSignature: def factorial(n: int) -> int\nTask: Return the factorial of the non-negative integer n: the product of all integers from 1 to n. The factorial of 0 is 1.\n\nThe function must be pure and use only arithmetic, comparisons, conditionals and loops: no imports, exceptions, closures, generators, classes or recursion. The only built-in function it may call is range.\n\nOutput format: Python source code. Reply with exactly one fenced code block that contains the complete function definition, and nothing else."
+      }
+    ]
+  },
+  "response": {
+    "id": "msg_011CiBJYZ1zsofQZRwP8nNHj",
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "```python\ndef factorial(n: int) -> int:\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 243,
+      "output_tokens": 50,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

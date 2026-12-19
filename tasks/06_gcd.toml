@@ -1,0 +1,24 @@
+name = "gcd"
+signature = "def gcd(a: int, b: int) -> int"
+spec = """
+Return the greatest common divisor of the non-negative integers a and b, computed with Euclid's algorithm:
+while b is not zero, replace the pair (a, b) by (b, a modulo b); the answer is the final value of a.
+In particular gcd(a, 0) is a, and gcd(0, 0) is 0.
+"""
+reference = '''
+def gcd(a: int, b: int) -> int:
+    while b:
+        a, b = b, a % b
+    return a
+'''
+tests = [
+    { args = [48, 18], expected = 6 },
+    { args = [18, 48], expected = 6 },
+    { args = [17, 5], expected = 1 },
+    { args = [0, 9], expected = 9 },
+    { args = [9, 0], expected = 9 },
+    { args = [0, 0], expected = 0 },
+    { args = [100, 75], expected = 25 },
+    { args = [1071, 462], expected = 21 },
+    { args = [13, 13], expected = 13 },
+]
