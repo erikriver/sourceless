@@ -1,0 +1,27 @@
+name = "collatz_steps"
+signature = "def collatz_steps(n: int) -> int"
+spec = """
+Return how many steps the Collatz process needs to reach 1 from the positive integer n. In each step an even
+number is halved, and an odd number is replaced by three times itself plus one. Starting from 1 takes 0 steps.
+"""
+reference = '''
+def collatz_steps(n: int) -> int:
+    steps = 0
+    while n != 1:
+        if n % 2 == 0:
+            n = n // 2
+        else:
+            n = 3 * n + 1
+        steps += 1
+    return steps
+'''
+tests = [
+    { args = [1], expected = 0 },
+    { args = [2], expected = 1 },
+    { args = [3], expected = 7 },
+    { args = [6], expected = 8 },
+    { args = [7], expected = 16 },
+    { args = [27], expected = 111 },
+    { args = [97], expected = 118 },
+    { args = [1024], expected = 10 },
+]

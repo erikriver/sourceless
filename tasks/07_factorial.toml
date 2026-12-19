@@ -1,0 +1,22 @@
+name = "factorial"
+signature = "def factorial(n: int) -> int"
+spec = """
+Return the factorial of the non-negative integer n: the product of all integers from 1 to n.
+The factorial of 0 is 1.
+"""
+reference = '''
+def factorial(n: int) -> int:
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+'''
+tests = [
+    { args = [0], expected = 1 },
+    { args = [1], expected = 1 },
+    { args = [2], expected = 2 },
+    { args = [3], expected = 6 },
+    { args = [5], expected = 120 },
+    { args = [10], expected = 3628800 },
+    { args = [20], expected = 2432902008176640000 },
+]

@@ -1,0 +1,22 @@
+name = "sign"
+signature = "def sign(x: int) -> int"
+spec = """
+Return -1 if the integer x is negative, 0 if it is zero, and 1 if it is positive.
+"""
+reference = '''
+def sign(x: int) -> int:
+    if x < 0:
+        return -1
+    if x > 0:
+        return 1
+    return 0
+'''
+tests = [
+    { args = [-5], expected = -1 },
+    { args = [0], expected = 0 },
+    { args = [7], expected = 1 },
+    { args = [-1], expected = -1 },
+    { args = [1], expected = 1 },
+    { args = [123456], expected = 1 },
+    { args = [-99999], expected = -1 },
+]

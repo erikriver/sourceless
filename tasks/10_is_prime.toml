@@ -1,0 +1,32 @@
+name = "is_prime"
+signature = "def is_prime(n: int) -> bool"
+spec = """
+Return True if the integer n is a prime number and False otherwise. Numbers below 2 are not prime.
+Use trial division by the integers from 2 up to the square root of n. The result must be a bool.
+"""
+reference = '''
+def is_prime(n: int) -> bool:
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+'''
+tests = [
+    { args = [-7], expected = false },
+    { args = [0], expected = false },
+    { args = [1], expected = false },
+    { args = [2], expected = true },
+    { args = [3], expected = true },
+    { args = [4], expected = false },
+    { args = [9], expected = false },
+    { args = [17], expected = true },
+    { args = [25], expected = false },
+    { args = [97], expected = true },
+    { args = [7917], expected = false },
+    { args = [7919], expected = true },
+    { args = [1000003], expected = true },
+]

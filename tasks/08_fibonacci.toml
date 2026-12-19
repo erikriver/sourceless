@@ -1,0 +1,23 @@
+name = "fibonacci"
+signature = "def fibonacci(n: int) -> int"
+spec = """
+Return the n-th Fibonacci number for a non-negative integer n. The sequence starts with fibonacci(0) = 0 and
+fibonacci(1) = 1, and every later number is the sum of the two before it.
+"""
+reference = '''
+def fibonacci(n: int) -> int:
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+'''
+tests = [
+    { args = [0], expected = 0 },
+    { args = [1], expected = 1 },
+    { args = [2], expected = 1 },
+    { args = [3], expected = 2 },
+    { args = [10], expected = 55 },
+    { args = [20], expected = 6765 },
+    { args = [50], expected = 12586269025 },
+    { args = [90], expected = 2880067194370816120 },
+]

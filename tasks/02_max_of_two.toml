@@ -1,0 +1,20 @@
+name = "max_of_two"
+signature = "def max_of_two(a: int, b: int) -> int"
+spec = """
+Return the larger of the two integers a and b. If they are equal, return that value.
+"""
+reference = '''
+def max_of_two(a: int, b: int) -> int:
+    if a > b:
+        return a
+    return b
+'''
+tests = [
+    { args = [1, 2], expected = 2 },
+    { args = [2, 1], expected = 2 },
+    { args = [5, 5], expected = 5 },
+    { args = [-3, -7], expected = -3 },
+    { args = [0, -1], expected = 0 },
+    { args = [-10, 10], expected = 10 },
+    { args = [1000, 999], expected = 1000 },
+]
