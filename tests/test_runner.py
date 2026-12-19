@@ -2,6 +2,7 @@
 
 from typing import Any
 
+import pytest
 from fakes import ADD, GCD_PROGRAM, GCD_TESTS, as_raw_fields, compiled, raw_fields
 
 from sourceless.runner import RunResult, run_candidate
@@ -109,7 +110,7 @@ def test_candidate_printing_does_not_corrupt_the_protocol() -> None:
     assert result.outcome == "pass"
 
 
-def test_child_does_not_inherit_the_parent_environment(monkeypatch: Any) -> None:
+def test_child_does_not_inherit_the_parent_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ANTHROPIC_API_KEY", "secret-value")
     source = 'def leak(n):\n    import os\n    return len(os.environ.get("ANTHROPIC_API_KEY", "")) + n\n'
 
@@ -210,3 +211,14 @@ def test_raw_compare_op_without_its_mask_bits_works_once_and_then_gives_wrong_re
     assert result.outcome == "wrong_result"
     assert result.tests_passed == 1
     assert "lt(1, 2) returned False, expected True" in result.detail
+
+
+def test_python_error_inside_the_worker_is_reported_with_the_exception_it_ended_on() -> None:
+    # Not a crash of the interpreter proper: the candidate breaks the module the worker reports with.
+    source = "def add(a, b):\n    import json\n    json.dumps = None\n    return a + b\n"
+
+    result = run_source(source)
+
+    assert result.outcome == "interpreter_crash"
+    assert "exit code 1" in result.detail
+    assert "TypeError: 'NoneType' object is not callable" in result.detail

@@ -2,7 +2,6 @@
 
 import json
 import platform
-from typing import Any
 
 import pytest
 from fakes import ADD, BAD, GOOD, ScriptedModel
@@ -32,7 +31,7 @@ def test_results_are_plain_json() -> None:
     assert json.loads(json.dumps(results)) == results
 
 
-def test_main_refuses_to_run_without_a_model(monkeypatch: Any) -> None:
+def test_main_refuses_to_run_without_a_model(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("MODEL", raising=False)
 
     with pytest.raises(SystemExit, match="MODEL"):

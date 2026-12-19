@@ -2,6 +2,7 @@
 
 import dis
 import importlib.util
+import types
 from pathlib import Path
 from typing import Any
 
@@ -19,14 +20,14 @@ RESUME = {"op": "RESUME", "arg": 0}
 RETURN_A = [{"op": "LOAD_FAST", "arg": 0}, {"op": "RETURN_VALUE"}]
 
 
-def handmade_demo_code() -> Any:
+def handmade_demo_code() -> types.CodeType:
     spec = importlib.util.spec_from_file_location("handmade", ROOT / "demo" / "handmade.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.code
 
 
-def assemble_ab(*instructions: dict[str, Any], **tables: Any) -> Any:
+def assemble_ab(*instructions: dict[str, Any], **tables: Any) -> types.CodeType:
     return assemble(program(*instructions, **tables), name="f", argcount=2)
 
 

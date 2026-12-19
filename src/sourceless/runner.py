@@ -102,6 +102,11 @@ def _call(name: str, args: Sequence[Any]) -> str:
 
 
 def _hint(stderr: bytes) -> str:
-    """The first line the dying worker wrote to stderr, e.g. faulthandler's 'Fatal Python error: ...'."""
+    """The line of the dying worker's stderr that names the cause.
+
+    faulthandler leads with it ('Fatal Python error: ...'). A Python traceback ends with it.
+    """
     lines = [line.strip() for line in stderr.decode("utf-8", errors="replace").splitlines() if line.strip()]
-    return f" stderr: {lines[0]}" if lines else ""
+    if not lines:
+        return ""
+    return f" stderr: {lines[-1] if lines[0].startswith('Traceback') else lines[0]}"

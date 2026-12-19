@@ -4,7 +4,7 @@
 - CPython 3.14.6 (bytecode magic `2b0e0d0a`), `bytecode` 0.19.3, `anthropic` SDK 2.23.0
 - 10 tasks x 3 paths, at most 4 attempts per task and path (the first one plus retries that get the failure as feedback), 10 s per candidate
 - Responses in which the model used extended thinking: source 0 of 10, assembly 5 of 10, raw 31 of 31
-- Finished: 2026-12-19T15:39:36+00:00
+- results.json generated: 2026-12-19T15:44:19+00:00
 
 Every number below is computed from `results/results.json`.
 

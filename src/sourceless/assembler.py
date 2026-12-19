@@ -57,9 +57,7 @@ def assemble(program: Mapping[str, Any], *, name: str, argcount: int) -> types.C
         where = f"instruction {index} ({instruction['op']})"
         try:
             items.append(_instruction(index, instruction, program, positions, labels))
-        except AssemblerError as error:
-            raise AssemblerError(f"{where}: {error}") from error
-        except Exception as error:  # the library rejected the instruction
+        except Exception as error:  # our own checks, or the library rejecting the instruction
             raise AssemblerError(f"{where}: {error}") from error
 
     code = Bytecode(items)

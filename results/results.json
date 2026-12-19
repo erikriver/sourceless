@@ -16,7 +16,7 @@
     "timeout_seconds": 10.0,
     "max_tokens": 16000,
     "thinking": "model default (the parameter is not sent)",
-    "finished_at": "2026-12-19T15:39:36+00:00"
+    "generated_at": "2026-12-19T15:44:19+00:00"
   },
   "summary": {
     "source": {

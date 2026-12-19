@@ -29,7 +29,7 @@ def render(results: dict[str, Any]) -> str:
         f"- {meta['tasks']} tasks x {len(paths)} paths, at most {meta['max_attempts']} attempts per task and path "
         f"(the first one plus retries that get the failure as feedback), {meta['timeout_seconds']:g} s per candidate",
         f"- Responses in which the model used extended thinking: {thinking}",
-        f"- Finished: {meta['finished_at']}",
+        f"- results.json generated: {meta['generated_at']}",
         "",
         "Every number below is computed from `results/results.json`.",
         "",

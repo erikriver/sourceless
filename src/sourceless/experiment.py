@@ -46,7 +46,8 @@ def run_experiment(model: str, tasks: list[Task], llm: Model, paths: Sequence[st
         "timeout_seconds": DEFAULT_TIMEOUT,
         "max_tokens": MAX_TOKENS,
         "thinking": "model default (the parameter is not sent)",
-        "finished_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        # When this file was computed. A run answered from results/raw gets a new time here.
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
     }
     return {"meta": meta, "summary": summarize(runs), "runs": runs}
 

@@ -23,7 +23,7 @@ RESULTS = {
         "max_attempts": 4,
         "timeout_seconds": 10.0,
         "max_tokens": 16000,
-        "finished_at": "2026-12-19T12:00:00+00:00",
+        "generated_at": "2026-12-19T12:00:00+00:00",
     },
     "summary": summarize(RUNS),
     "runs": RUNS,
@@ -35,6 +35,7 @@ def test_report_names_the_model_and_interpreter() -> None:
 
     assert "`fake-model`" in report
     assert "CPython 3.14.6" in report
+    assert "results.json generated: 2026-12-19T12:00:00+00:00" in report
 
 
 def test_summary_table_has_one_row_per_path() -> None:
