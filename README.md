@@ -43,8 +43,9 @@ uv run report                    # writes results/REPORT.md
 ```
 
 Every request and raw response is saved in `results/raw/`, in a file named after a hash of the request.
-`uv run experiment` answers a request it has seen before from disk. With the files in this repository it
-therefore reproduces `results.json` without calling the model. Delete `results/raw/` to ask the model again.
+`uv run experiment` answers a request it has seen before from disk. With the files in this repository and
+`MODEL=claude-opus-5-5` it therefore reproduces `results.json` without calling the model, and needs no API
+key. Delete `results/raw/` to ask the model again.
 
 ## Conditions
 
